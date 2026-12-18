@@ -2,37 +2,37 @@ import java.util.HashMap;
 
 public class Task2 {
 
-    static void checkDuplicates(String[][] claims) {
-        if (claims.length == 0) {
+    static void scanClaimRows(String[][] claimRows) {
+        if (claimRows.length == 0) {
             System.out.println("Empty claims list.");
             return;
         }
-        HashMap<String, String> map = new HashMap<>();
-        for (int i = 0; i < claims.length; i++) {
-            String claimId = claims[i][0];
-            String policy = claims[i][1].replace(" ", "").toUpperCase();
-            String date = claims[i][2].replace(" ", "");
-            String key = policy + "_" + date;
+        HashMap<String, String> seenMap = new HashMap<>();
+        for (int row = 0; row < claimRows.length; row++) {
+            String claimCode = claimRows[row][0];
+            String policyNo = claimRows[row][1].replace(" ", "").toUpperCase();
+            String incDate = claimRows[row][2].replace(" ", "");
+            String lookupKey = policyNo + "_" + incDate;
 
-            if (map.containsKey(key)) {
-                System.out.println("Duplicate found: " + claimId + " matches " + map.get(key));
+            if (seenMap.containsKey(lookupKey)) {
+                System.out.println("Duplicate found: " + claimCode + " matches " + seenMap.get(lookupKey));
             } else {
-                map.put(key, claimId);
+                seenMap.put(lookupKey, claimCode);
             }
         }
     }
 
     public static void main(String[] args) {
-        checkDuplicates(new String[0][0]);
+        scanClaimRows(new String[0][0]);
 
-        String[][] claims = {
+        String[][] claimRows = {
             {"CLM-101", "pol 8821", "2026-12-01"},
             {"CLM-102", "POL8821", "2026-12-01"},
             {"CLM-103", "POL 9900", "2026-12-03"},
             {"CLM-104", "pol  9900", "2026 - 12 - 03"},
             {"CLM-105", "POL7711", "2026-12-05"}
         };
-        checkDuplicates(claims);
+        scanClaimRows(claimRows);
         System.out.println("Collisions are handled by storing multiple entries in the same bucket (chaining).");
     }
 }

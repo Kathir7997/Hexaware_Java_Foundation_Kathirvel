@@ -1,78 +1,78 @@
 public class Task1 {
 
-    static class Node {
-        int id;
-        Node left;
-        Node right;
+    static class ClaimNode {
+        int claimNum;
+        ClaimNode leftSub;
+        ClaimNode rightSub;
 
-        Node(int id) {
-            this.id = id;
+        ClaimNode(int claimNum) {
+            this.claimNum = claimNum;
         }
     }
 
-    static Node insert(Node root, int id) {
-        if (root == null) {
-            return new Node(id);
+    static ClaimNode addClaim(ClaimNode curNode, int claimNum) {
+        if (curNode == null) {
+            return new ClaimNode(claimNum);
         }
-        if (id < root.id) {
-            root.left = insert(root.left, id);
-        } else if (id > root.id) {
-            root.right = insert(root.right, id);
+        if (claimNum < curNode.claimNum) {
+            curNode.leftSub = addClaim(curNode.leftSub, claimNum);
+        } else if (claimNum > curNode.claimNum) {
+            curNode.rightSub = addClaim(curNode.rightSub, claimNum);
         }
-        return root;
+        return curNode;
     }
 
-    static boolean search(Node root, int id) {
-        if (root == null) return false;
-        if (root.id == id) return true;
-        if (id < root.id) return search(root.left, id);
-        return search(root.right, id);
+    static boolean findClaim(ClaimNode curNode, int keyNum) {
+        if (curNode == null) return false;
+        if (curNode.claimNum == keyNum) return true;
+        if (keyNum < curNode.claimNum) return findClaim(curNode.leftSub, keyNum);
+        return findClaim(curNode.rightSub, keyNum);
     }
 
-    static void inorder(Node root) {
-        if (root == null) return;
-        inorder(root.left);
-        System.out.print(root.id + " ");
-        inorder(root.right);
+    static void showInorder(ClaimNode curNode) {
+        if (curNode == null) return;
+        showInorder(curNode.leftSub);
+        System.out.print(curNode.claimNum + " ");
+        showInorder(curNode.rightSub);
     }
 
-    static void preorder(Node root) {
-        if (root == null) return;
-        System.out.print(root.id + " ");
-        preorder(root.left);
-        preorder(root.right);
+    static void showPreorder(ClaimNode curNode) {
+        if (curNode == null) return;
+        System.out.print(curNode.claimNum + " ");
+        showPreorder(curNode.leftSub);
+        showPreorder(curNode.rightSub);
     }
 
-    static void postorder(Node root) {
-        if (root == null) return;
-        postorder(root.left);
-        postorder(root.right);
-        System.out.print(root.id + " ");
+    static void showPostorder(ClaimNode curNode) {
+        if (curNode == null) return;
+        showPostorder(curNode.leftSub);
+        showPostorder(curNode.rightSub);
+        System.out.print(curNode.claimNum + " ");
     }
 
     public static void main(String[] args) {
-        Node empty = null;
-        System.out.println("Search in empty tree: " + search(empty, 501));
+        ClaimNode blankTree = null;
+        System.out.println("Search in empty tree: " + findClaim(blankTree, 501));
 
-        int[] claims = {504, 502, 507, 501, 503, 506, 508, 502};
-        Node root = null;
-        for (int c : claims) {
-            root = insert(root, c);
+        int[] claimArr = {504, 502, 507, 501, 503, 506, 508, 502};
+        ClaimNode claimRoot = null;
+        for (int num : claimArr) {
+            claimRoot = addClaim(claimRoot, num);
         }
 
         System.out.print("Inorder: ");
-        inorder(root);
+        showInorder(claimRoot);
         System.out.println();
 
         System.out.print("Preorder: ");
-        preorder(root);
+        showPreorder(claimRoot);
         System.out.println();
 
         System.out.print("Postorder: ");
-        postorder(root);
+        showPostorder(claimRoot);
         System.out.println();
 
-        System.out.println("Search 503: " + search(root, 503));
+        System.out.println("Search 503: " + findClaim(claimRoot, 503));
         System.out.println("Inorder traversal gives claims in sorted order.");
     }
 }

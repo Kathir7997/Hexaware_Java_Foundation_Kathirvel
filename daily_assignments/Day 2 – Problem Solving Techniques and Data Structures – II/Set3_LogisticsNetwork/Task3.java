@@ -6,75 +6,75 @@ import java.util.Queue;
 
 public class Task3 {
 
-    static void addRoute(HashMap<String, ArrayList<String>> graph, String a, String b) {
-        graph.get(a).add(b);
-        graph.get(b).add(a);
+    static void linkHubs(HashMap<String, ArrayList<String>> netMap, String hubA, String hubB) {
+        netMap.get(hubA).add(hubB);
+        netMap.get(hubB).add(hubA);
     }
 
-    static void fewestHopsBFS(HashMap<String, ArrayList<String>> graph, String start, String end) {
-        HashMap<String, String> parent = new HashMap<>();
-        Queue<String> q = new LinkedList<>();
-        q.add(start);
-        parent.put(start, null);
+    static void minHopsRoute(HashMap<String, ArrayList<String>> netMap, String srcHub, String dstHub) {
+        HashMap<String, String> prevHub = new HashMap<>();
+        Queue<String> hopQueue = new LinkedList<>();
+        hopQueue.add(srcHub);
+        prevHub.put(srcHub, null);
 
-        while (!q.isEmpty()) {
-            String curr = q.poll();
-            if (curr.equals(end)) break;
-            for (String next : graph.get(curr)) {
-                if (!parent.containsKey(next)) {
-                    parent.put(next, curr);
-                    q.add(next);
+        while (!hopQueue.isEmpty()) {
+            String curHub = hopQueue.poll();
+            if (curHub.equals(dstHub)) break;
+            for (String neighbor : netMap.get(curHub)) {
+                if (!prevHub.containsKey(neighbor)) {
+                    prevHub.put(neighbor, curHub);
+                    hopQueue.add(neighbor);
                 }
             }
         }
 
-        ArrayList<String> route = new ArrayList<>();
-        String step = end;
-        while (step != null) {
-            route.add(0, step);
-            step = parent.get(step);
+        ArrayList<String> hopPath = new ArrayList<>();
+        String ptr = dstHub;
+        while (ptr != null) {
+            hopPath.add(0, ptr);
+            ptr = prevHub.get(ptr);
         }
-        System.out.println("Fewest-hop route: " + route + " (" + (route.size() - 1) + " hops)");
+        System.out.println("Fewest-hop route: " + hopPath + " (" + (hopPath.size() - 1) + " hops)");
     }
 
-    static void dfs(String curr, HashMap<String, ArrayList<String>> graph,
-                    HashSet<String> visited, ArrayList<String> list) {
-        visited.add(curr);
-        list.add(curr);
-        for (String next : graph.get(curr)) {
-            if (!visited.contains(next)) {
-                dfs(next, graph, visited, list);
+    static void walkDfs(String curHub, HashMap<String, ArrayList<String>> netMap,
+                        HashSet<String> seenSet, ArrayList<String> reachList) {
+        seenSet.add(curHub);
+        reachList.add(curHub);
+        for (String neighbor : netMap.get(curHub)) {
+            if (!seenSet.contains(neighbor)) {
+                walkDfs(neighbor, netMap, seenSet, reachList);
             }
         }
     }
 
     public static void main(String[] args) {
-        String[] hubs = {"DEL", "JAI", "AMD", "BOM", "PNQ", "HYD", "BLR", "MAA", "COK", "CCU"};
-        HashMap<String, ArrayList<String>> graph = new HashMap<>();
-        for (String h : hubs) graph.put(h, new ArrayList<>());
+        String[] depotHubs = {"DEL", "JAI", "AMD", "BOM", "PNQ", "HYD", "BLR", "MAA", "COK", "CCU"};
+        HashMap<String, ArrayList<String>> netMap = new HashMap<>();
+        for (String hub : depotHubs) netMap.put(hub, new ArrayList<>());
 
-        addRoute(graph, "DEL", "JAI");
-        addRoute(graph, "DEL", "CCU");
-        addRoute(graph, "JAI", "AMD");
-        addRoute(graph, "AMD", "BOM");
-        addRoute(graph, "BOM", "PNQ");
-        addRoute(graph, "PNQ", "HYD");
-        addRoute(graph, "HYD", "BLR");
-        addRoute(graph, "BLR", "MAA");
-        addRoute(graph, "BLR", "COK");
-        addRoute(graph, "CCU", "HYD");
-        addRoute(graph, "HYD", "MAA");
+        linkHubs(netMap, "DEL", "JAI");
+        linkHubs(netMap, "DEL", "CCU");
+        linkHubs(netMap, "JAI", "AMD");
+        linkHubs(netMap, "AMD", "BOM");
+        linkHubs(netMap, "BOM", "PNQ");
+        linkHubs(netMap, "PNQ", "HYD");
+        linkHubs(netMap, "HYD", "BLR");
+        linkHubs(netMap, "BLR", "MAA");
+        linkHubs(netMap, "BLR", "COK");
+        linkHubs(netMap, "CCU", "HYD");
+        linkHubs(netMap, "HYD", "MAA");
 
         System.out.println("Adjacency List:");
-        for (String h : hubs) {
-            System.out.println("  " + h + " -> " + graph.get(h));
+        for (String hub : depotHubs) {
+            System.out.println("  " + hub + " -> " + netMap.get(hub));
         }
 
-        fewestHopsBFS(graph, "DEL", "COK");
+        minHopsRoute(netMap, "DEL", "COK");
 
-        ArrayList<String> reachable = new ArrayList<>();
-        dfs("DEL", graph, new HashSet<>(), reachable);
-        System.out.println("Reachable from DEL (DFS): " + reachable);
+        ArrayList<String> reachList = new ArrayList<>();
+        walkDfs("DEL", netMap, new HashSet<>(), reachList);
+        System.out.println("Reachable from DEL (DFS): " + reachList);
     }
 }
 

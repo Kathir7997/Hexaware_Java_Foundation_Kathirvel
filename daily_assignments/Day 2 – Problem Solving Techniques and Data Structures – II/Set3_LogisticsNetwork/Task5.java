@@ -1,25 +1,25 @@
 public class Task5 {
 
-    static boolean isPalindrome(String route) {
-        String[] hubs = route.trim().split("[^a-zA-Z0-9]+");
-        int left = 0;
-        int right = hubs.length - 1;
-        while (left < right) {
-            if (!hubs[left].equalsIgnoreCase(hubs[right])) {
+    static boolean checkRoutePalindrome(String routeText) {
+        String[] hubTokens = routeText.trim().split("[^a-zA-Z0-9]+");
+        int startPtr = 0;
+        int endPtr = hubTokens.length - 1;
+        while (startPtr < endPtr) {
+            if (!hubTokens[startPtr].equalsIgnoreCase(hubTokens[endPtr])) {
                 return false;
             }
-            left++;
-            right--;
+            startPtr++;
+            endPtr--;
         }
         return true;
     }
 
     public static void main(String[] args) {
-        String r1 = "DEL -> BOM -> HYD -> bom - del";
-        String r2 = "DEL -> BOM -> BLR -> MAA";
+        String routeOne = "DEL -> BOM -> HYD -> bom - del";
+        String routeTwo = "DEL -> BOM -> BLR -> MAA";
 
-        System.out.println(r1 + " -> " + isPalindrome(r1));
-        System.out.println(r2 + " -> " + isPalindrome(r2));
+        System.out.println(routeOne + " -> " + checkRoutePalindrome(routeOne));
+        System.out.println(routeTwo + " -> " + checkRoutePalindrome(routeTwo));
     }
 }
 

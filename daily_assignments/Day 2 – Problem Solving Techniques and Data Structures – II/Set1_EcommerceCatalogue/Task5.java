@@ -1,23 +1,23 @@
 public class Task5 {
 
     public static void main(String[] args) {
-        int[] orders = {150, 250, 300, 450, 500, 650, 750, 850};
-        int giftCard = 1000;
+        int[] cartValues = {150, 250, 300, 450, 500, 650, 750, 850};
+        int giftAmount = 1000;
 
-        int left = 0;
-        int right = orders.length - 1;
+        int lowPtr = 0;
+        int highPtr = cartValues.length - 1;
 
-        System.out.println("Pairs adding up to " + giftCard + ":");
-        while (left < right) {
-            int sum = orders[left] + orders[right];
-            if (sum == giftCard) {
-                System.out.println(orders[left] + " + " + orders[right] + " = " + giftCard);
-                left++;
-                right--;
-            } else if (sum < giftCard) {
-                left++;
+        System.out.println("Pairs adding up to " + giftAmount + ":");
+        while (lowPtr < highPtr) {
+            int pairSum = cartValues[lowPtr] + cartValues[highPtr];
+            if (pairSum == giftAmount) {
+                System.out.println(cartValues[lowPtr] + " + " + cartValues[highPtr] + " = " + giftAmount);
+                lowPtr++;
+                highPtr--;
+            } else if (pairSum < giftAmount) {
+                lowPtr++;
             } else {
-                right--;
+                highPtr--;
             }
         }
     }

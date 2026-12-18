@@ -1,0 +1,48 @@
+=== Set2_RetailBanking - Task 1 ===
+100,000 Sorted Transaction IDs:
+Best Case    -> Binary: 1 cmp | Linear: 1 cmp
+Average Case -> Binary: 15.734 cmps | Linear: 49951.0 cmps
+Worst Case   -> Binary: 17 cmps | Linear: 100000 cmps
+
+we need to count comparisons on one lakh sorted transaction ids so i tested binary and linear search
+binary search takes at most seventeen comparisons in worst case because each step halves the list
+linear search checks almost half the list on average and all one lakh items in worst case
+
+=== Set2_RetailBanking - Task 2 ===
+Sorted Statement (T101 CREDIT stays before T102/T103 DEBIT at sec=32400):
+  T100 (sec=30600, DEBIT 120.0) -> Balance: -120.0
+  T101 (sec=32400, CREDIT 8000.0) -> Balance: 7880.0
+  T102 (sec=32400, DEBIT 6500.0) -> Balance: 1380.0
+  T103 (sec=32400, DEBIT 250.0) -> Balance: 1130.0
+  T104 (sec=36900, DEBIT 350.0) -> Balance: 780.0
+
+we need to sort customer statements without reordering entries that share the same timestamp
+both insertion sort and merge sort are stable so credit stays before debit at the same time
+this keeps the running balance accurate during audits and avoids false negative balance alerts
+
+=== Set2_RetailBanking - Task 3 ===
+Checking duplicate postings within 60 seconds:
+Duplicate alert -> T502 (A101, Amazon, gap=42s)
+Duplicate alert -> T506 (A303, BigMart, gap=50s)
+
+we need to detect duplicate postings within sixty seconds so i used a hash map here
+each key groups transactions with the same account amount and merchant in constant average time
+then we only compare timestamps inside that matching group to catch postings within sixty seconds
+
+=== Set2_RetailBanking - Task 4 ===
+Manual review FIFO first : T502 - Duplicate hold
+Manual review FIFO second: T506 - Duplicate hold
+Reversed last adjustment : ADJ3: Rebate +100
+
+we need to build queue and stack without collection classes so i used linked node pointers
+backlog line works first in first out so older alerts are reviewed before newer ones
+adjustment stack works last in first out so reversing pops the most recent adjustment first
+
+=== Set2_RetailBanking - Task 5 ===
+Brute Force      -> min=10.0, max=49999.0, comparisons=199998
+Divide & Conquer -> min=10.0, max=49999.0, comparisons=165534
+Comparisons saved: 34464
+
+we need highest and lowest transaction amounts with fewer comparisons so i used divide and conquer
+splitting the array into pairs and combining left and right min max reduces total comparisons
+on one lakh daily amounts divide and conquer saved over thirty four thousand comparisons over brute force

@@ -2,52 +2,52 @@ import java.util.Arrays;
 
 public class Task1 {
 
-    static class Node {
-        String hub;
-        Node left;
-        Node right;
+    static class HubNode {
+        String code;
+        HubNode leftChild;
+        HubNode rightChild;
 
-        Node(String hub) {
-            this.hub = hub;
+        HubNode(String code) {
+            this.code = code;
         }
     }
 
-    static Node insert(Node root, String hub) {
-        if (root == null) return new Node(hub);
-        if (hub.compareTo(root.hub) < 0) root.left = insert(root.left, hub);
-        else if (hub.compareTo(root.hub) > 0) root.right = insert(root.right, hub);
-        return root;
+    static HubNode addHub(HubNode curNode, String code) {
+        if (curNode == null) return new HubNode(code);
+        if (code.compareTo(curNode.code) < 0) curNode.leftChild = addHub(curNode.leftChild, code);
+        else if (code.compareTo(curNode.code) > 0) curNode.rightChild = addHub(curNode.rightChild, code);
+        return curNode;
     }
 
-    static boolean search(Node root, String hub) {
-        if (root == null) return false;
-        if (hub.equals(root.hub)) return true;
-        if (hub.compareTo(root.hub) < 0) return search(root.left, hub);
-        return search(root.right, hub);
+    static boolean findHub(HubNode curNode, String keyCode) {
+        if (curNode == null) return false;
+        if (keyCode.equals(curNode.code)) return true;
+        if (keyCode.compareTo(curNode.code) < 0) return findHub(curNode.leftChild, keyCode);
+        return findHub(curNode.rightChild, keyCode);
     }
 
-    static int height(Node root) {
-        if (root == null) return -1;
-        return 1 + Math.max(height(root.left), height(root.right));
+    static int treeHeight(HubNode curNode) {
+        if (curNode == null) return -1;
+        return 1 + Math.max(treeHeight(curNode.leftChild), treeHeight(curNode.rightChild));
     }
 
     public static void main(String[] args) {
-        String[] hubs = {"HYD", "BOM", "PNQ", "AMD", "DEL", "MAA", "BLR", "CCU", "JAI"};
-        Node mixedRoot = null;
-        for (String h : hubs) {
-            mixedRoot = insert(mixedRoot, h);
+        String[] hubCodes = {"HYD", "BOM", "PNQ", "AMD", "DEL", "MAA", "BLR", "CCU", "JAI"};
+        HubNode mixedTree = null;
+        for (String code : hubCodes) {
+            mixedTree = addHub(mixedTree, code);
         }
 
-        Arrays.sort(hubs);
-        Node sortedRoot = null;
-        for (String h : hubs) {
-            sortedRoot = insert(sortedRoot, h);
+        Arrays.sort(hubCodes);
+        HubNode sortedTree = null;
+        for (String code : hubCodes) {
+            sortedTree = addHub(sortedTree, code);
         }
 
-        System.out.println("Search DEL: " + search(mixedRoot, "DEL"));
-        System.out.println("Search GOA: " + search(mixedRoot, "GOA"));
-        System.out.println("Height (mixed order) : " + height(mixedRoot));
-        System.out.println("Height (sorted order): " + height(sortedRoot));
+        System.out.println("Search DEL: " + findHub(mixedTree, "DEL"));
+        System.out.println("Search GOA: " + findHub(mixedTree, "GOA"));
+        System.out.println("Height (mixed order) : " + treeHeight(mixedTree));
+        System.out.println("Height (sorted order): " + treeHeight(sortedTree));
         System.out.println("Sorted input creates a skewed tree, making search O(n).");
     }
 }

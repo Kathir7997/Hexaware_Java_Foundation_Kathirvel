@@ -2,85 +2,85 @@ import java.util.HashMap;
 
 public class Task2 {
 
-    static class Entry {
-        String sku;
-        int price;
-        Entry next;
+    static class SkuNode {
+        String skuCode;
+        int itemPrice;
+        SkuNode nextNode;
 
-        Entry(String sku, int price) {
-            this.sku = sku;
-            this.price = price;
+        SkuNode(String skuCode, int itemPrice) {
+            this.skuCode = skuCode;
+            this.itemPrice = itemPrice;
         }
     }
 
-    static class MyHashTable {
-        Entry[] table;
+    static class SkuHashTable {
+        SkuNode[] bucketArr;
 
-        MyHashTable(int size) {
-            table = new Entry[size];
+        SkuHashTable(int cap) {
+            bucketArr = new SkuNode[cap];
         }
 
-        int getIndex(String sku) {
-            return Math.abs(sku.hashCode()) % table.length;
+        int slotFor(String skuCode) {
+            return Math.abs(skuCode.hashCode()) % bucketArr.length;
         }
 
-        void put(String sku, int price) {
-            int idx = getIndex(sku);
-            Entry e = new Entry(sku, price);
-            e.next = table[idx];
-            table[idx] = e;
+        void insertSku(String skuCode, int itemPrice) {
+            int slot = slotFor(skuCode);
+            SkuNode fresh = new SkuNode(skuCode, itemPrice);
+            fresh.nextNode = bucketArr[slot];
+            bucketArr[slot] = fresh;
         }
 
-        int get(String sku) {
-            int idx = getIndex(sku);
-            Entry curr = table[idx];
-            while (curr != null) {
-                if (curr.sku.equals(sku)) {
-                    return curr.price;
+        int findSku(String skuCode) {
+            int slot = slotFor(skuCode);
+            SkuNode ptr = bucketArr[slot];
+            while (ptr != null) {
+                if (ptr.skuCode.equals(skuCode)) {
+                    return ptr.itemPrice;
                 }
-                curr = curr.next;
+                ptr = ptr.nextNode;
             }
             return -1;
         }
     }
 
     public static void main(String[] args) {
-        MyHashTable small = new MyHashTable(5);
-        String[] sample = {"SKU-101", "SKU-102", "SKU-103", "SKU-104", "SKU-105", "SKU-106"};
-        for (int i = 0; i < sample.length; i++) {
-            int idx = small.getIndex(sample[i]);
-            if (small.table[idx] != null) {
-                System.out.println("Collision at bucket " + idx + ": " + small.table[idx].sku + " and " + sample[i]);
+        SkuHashTable tinyTable = new SkuHashTable(5);
+        String[] sampleCodes = {"SKU-101", "SKU-102", "SKU-103", "SKU-104", "SKU-105", "SKU-106"};
+        for (int pos = 0; pos < sampleCodes.length; pos++) {
+            int slot = tinyTable.slotFor(sampleCodes[pos]);
+            if (tinyTable.bucketArr[slot] != null) {
+                System.out.println("Collision at bucket " + slot + ": " + tinyTable.bucketArr[slot].skuCode + " and " + sampleCodes[pos]);
             }
-            small.put(sample[i], 100 + i);
+            tinyTable.insertSku(sampleCodes[pos], 100 + pos);
         }
-        System.out.println("Lookup SKU-106: " + small.get("SKU-106"));
+        System.out.println("Lookup SKU-106: " + tinyTable.findSku("SKU-106"));
 
-        int n = 100000;
-        MyHashTable custom = new MyHashTable(10000);
-        HashMap<String, Integer> map = new HashMap<>();
-        String[] skus = new String[n];
+        int total = 100000;
+        SkuHashTable customTable = new SkuHashTable(10000);
+        HashMap<String, Integer> builtInMap = new HashMap<>();
+        String[] allSkus = new String[total];
 
-        for (int i = 0; i < n; i++) {
-            skus[i] = "SKU-" + (100000 + i);
-            custom.put(skus[i], i);
-            map.put(skus[i], i);
+        for (int k = 0; k < total; k++) {
+            allSkus[k] = "SKU-" + (100000 + k);
+            customTable.insertSku(allSkus[k], k);
+            builtInMap.put(allSkus[k], k);
         }
 
-        long t1 = System.currentTimeMillis();
-        for (int i = 0; i < n; i++) {
-            custom.get(skus[i]);
+        long s1 = System.currentTimeMillis();
+        for (int k = 0; k < total; k++) {
+            customTable.findSku(allSkus[k]);
         }
-        long customTime = System.currentTimeMillis() - t1;
+        long customMs = System.currentTimeMillis() - s1;
 
-        long t2 = System.currentTimeMillis();
-        for (int i = 0; i < n; i++) {
-            map.get(skus[i]);
+        long s2 = System.currentTimeMillis();
+        for (int k = 0; k < total; k++) {
+            builtInMap.get(allSkus[k]);
         }
-        long mapTime = System.currentTimeMillis() - t2;
+        long mapMs = System.currentTimeMillis() - s2;
 
-        System.out.println("100,000 lookups Custom HashTable: " + customTime + " ms");
-        System.out.println("100,000 lookups Built-in HashMap: " + mapTime + " ms");
+        System.out.println("100,000 lookups Custom HashTable: " + customMs + " ms");
+        System.out.println("100,000 lookups Built-in HashMap: " + mapMs + " ms");
     }
 }
 

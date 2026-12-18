@@ -1,27 +1,27 @@
 public class Task4 {
 
     public static void main(String[] args) {
-        int[] parcels = {120, 145, 210, 340, 410, 390, 280, 190, 260, 480, 520, 495, 430, 310, 220, 160};
-        int k = 4;
+        int[] hourCounts = {120, 145, 210, 340, 410, 390, 280, 190, 260, 480, 520, 495, 430, 310, 220, 160};
+        int blockLen = 4;
 
-        int sum = 0;
-        for (int i = 0; i < k; i++) {
-            sum += parcels[i];
+        int curSum = 0;
+        for (int hr = 0; hr < blockLen; hr++) {
+            curSum += hourCounts[hr];
         }
 
-        int maxSum = sum;
-        int start = 0;
-        for (int i = k; i < parcels.length; i++) {
-            sum = sum + parcels[i] - parcels[i - k];
-            if (sum > maxSum) {
-                maxSum = sum;
-                start = i - k + 1;
+        int bestSum = curSum;
+        int bestHour = 0;
+        for (int hr = blockLen; hr < hourCounts.length; hr++) {
+            curSum = curSum + hourCounts[hr] - hourCounts[hr - blockLen];
+            if (curSum > bestSum) {
+                bestSum = curSum;
+                bestHour = hr - blockLen + 1;
             }
         }
 
-        double avg = (double) maxSum / k;
-        System.out.println("Best 4-hour window: hour " + start + " to " + (start + k - 1));
-        System.out.println("Highest average: " + avg);
+        double peakAvg = (double) bestSum / blockLen;
+        System.out.println("Best 4-hour window: hour " + bestHour + " to " + (bestHour + blockLen - 1));
+        System.out.println("Highest average: " + peakAvg);
     }
 }
 

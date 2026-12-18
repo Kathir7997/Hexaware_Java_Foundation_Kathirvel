@@ -5,58 +5,58 @@ import java.util.Queue;
 
 public class Task3 {
 
-    static void checkDeployment(String[] services, String[][] edges) {
-        HashMap<String, ArrayList<String>> graph = new HashMap<>();
-        HashMap<String, Integer> indegree = new HashMap<>();
+    static void planDeploy(String[] svcList, String[][] depEdges) {
+        HashMap<String, ArrayList<String>> svcGraph = new HashMap<>();
+        HashMap<String, Integer> depCount = new HashMap<>();
 
-        for (String s : services) {
-            graph.put(s, new ArrayList<>());
-            indegree.put(s, 0);
+        for (String svc : svcList) {
+            svcGraph.put(svc, new ArrayList<>());
+            depCount.put(svc, 0);
         }
-        for (String[] e : edges) {
-            graph.get(e[0]).add(e[1]);
-            indegree.put(e[1], indegree.get(e[1]) + 1);
+        for (String[] pair : depEdges) {
+            svcGraph.get(pair[0]).add(pair[1]);
+            depCount.put(pair[1], depCount.get(pair[1]) + 1);
         }
 
-        Queue<String> q = new LinkedList<>();
-        for (String s : services) {
-            if (indegree.get(s) == 0) {
-                q.add(s);
+        Queue<String> readyQueue = new LinkedList<>();
+        for (String svc : svcList) {
+            if (depCount.get(svc) == 0) {
+                readyQueue.add(svc);
             }
         }
 
-        ArrayList<String> order = new ArrayList<>();
-        while (!q.isEmpty()) {
-            String curr = q.poll();
-            order.add(curr);
-            for (String next : graph.get(curr)) {
-                indegree.put(next, indegree.get(next) - 1);
-                if (indegree.get(next) == 0) {
-                    q.add(next);
+        ArrayList<String> deploySeq = new ArrayList<>();
+        while (!readyQueue.isEmpty()) {
+            String active = readyQueue.poll();
+            deploySeq.add(active);
+            for (String child : svcGraph.get(active)) {
+                depCount.put(child, depCount.get(child) - 1);
+                if (depCount.get(child) == 0) {
+                    readyQueue.add(child);
                 }
             }
         }
 
-        if (order.size() == services.length) {
-            System.out.println("Deployment order: " + order);
+        if (deploySeq.size() == svcList.length) {
+            System.out.println("Deployment order: " + deploySeq);
         } else {
             System.out.println("Circular dependency found!");
         }
     }
 
     public static void main(String[] args) {
-        String[] services = {"auth", "cart", "pricing", "inventory", "payment", "notification"};
-        String[][] valid = {
+        String[] svcList = {"auth", "cart", "pricing", "inventory", "payment", "notification"};
+        String[][] goodDeps = {
             {"auth", "cart"}, {"cart", "pricing"}, {"pricing", "inventory"},
             {"inventory", "payment"}, {"payment", "notification"}
         };
-        String[][] cycle = {
+        String[][] loopDeps = {
             {"auth", "cart"}, {"cart", "pricing"}, {"pricing", "inventory"},
             {"inventory", "cart"}
         };
 
-        checkDeployment(services, valid);
-        checkDeployment(services, cycle);
+        planDeploy(svcList, goodDeps);
+        planDeploy(svcList, loopDeps);
     }
 }
 

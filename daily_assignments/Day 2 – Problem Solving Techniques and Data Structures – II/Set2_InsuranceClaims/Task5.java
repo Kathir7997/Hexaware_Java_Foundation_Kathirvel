@@ -2,29 +2,29 @@ import java.util.Arrays;
 
 public class Task5 {
 
-    static int[] merge(int[] a, int[] b) {
-        int[] res = new int[a.length + b.length];
-        int i = 0, j = 0, k = 0;
+    static int[] combineClaims(int[] eastList, int[] westList) {
+        int[] combined = new int[eastList.length + westList.length];
+        int p1 = 0, p2 = 0, out = 0;
 
-        while (i < a.length && j < b.length) {
-            if (a[i] <= b[j]) {
-                res[k++] = a[i++];
+        while (p1 < eastList.length && p2 < westList.length) {
+            if (eastList[p1] <= westList[p2]) {
+                combined[out++] = eastList[p1++];
             } else {
-                res[k++] = b[j++];
+                combined[out++] = westList[p2++];
             }
         }
-        while (i < a.length) res[k++] = a[i++];
-        while (j < b.length) res[k++] = b[j++];
-        return res;
+        while (p1 < eastList.length) combined[out++] = eastList[p1++];
+        while (p2 < westList.length) combined[out++] = westList[p2++];
+        return combined;
     }
 
     public static void main(String[] args) {
-        int[] empty = {};
-        int[] office1 = {101, 105, 108, 112, 120};
-        int[] office2 = {102, 105, 110, 115, 125};
+        int[] blankList = {};
+        int[] eastList = {101, 105, 108, 112, 120};
+        int[] westList = {102, 105, 110, 115, 125};
 
-        System.out.println("With empty list: " + Arrays.toString(merge(empty, office1)));
-        System.out.println("Merged claims  : " + Arrays.toString(merge(office1, office2)));
+        System.out.println("With empty list: " + Arrays.toString(combineClaims(blankList, eastList)));
+        System.out.println("Merged claims  : " + Arrays.toString(combineClaims(eastList, westList)));
     }
 }
 

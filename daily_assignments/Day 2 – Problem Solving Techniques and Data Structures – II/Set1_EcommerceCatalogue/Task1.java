@@ -1,87 +1,87 @@
 public class Task1 {
 
-    static class Node {
-        String name;
-        Node left;
-        Node right;
+    static class CatNode {
+        String catName;
+        CatNode leftChild;
+        CatNode rightChild;
 
-        Node(String name) {
-            this.name = name;
+        CatNode(String catName) {
+            this.catName = catName;
         }
     }
 
-    static Node insert(Node root, String val) {
-        if (root == null) {
-            return new Node(val);
+    static CatNode addCategory(CatNode curNode, String catName) {
+        if (curNode == null) {
+            return new CatNode(catName);
         }
-        if (val.compareTo(root.name) < 0) {
-            root.left = insert(root.left, val);
-        } else if (val.compareTo(root.name) > 0) {
-            root.right = insert(root.right, val);
+        if (catName.compareTo(curNode.catName) < 0) {
+            curNode.leftChild = addCategory(curNode.leftChild, catName);
+        } else if (catName.compareTo(curNode.catName) > 0) {
+            curNode.rightChild = addCategory(curNode.rightChild, catName);
         }
-        return root;
+        return curNode;
     }
 
-    static boolean search(Node root, String target) {
-        if (root == null) {
+    static boolean hasCategory(CatNode curNode, String keyName) {
+        if (curNode == null) {
             return false;
         }
-        if (target.equals(root.name)) {
+        if (keyName.equals(curNode.catName)) {
             return true;
         }
-        if (target.compareTo(root.name) < 0) {
-            return search(root.left, target);
+        if (keyName.compareTo(curNode.catName) < 0) {
+            return hasCategory(curNode.leftChild, keyName);
         }
-        return search(root.right, target);
+        return hasCategory(curNode.rightChild, keyName);
     }
 
-    static void inorder(Node root) {
-        if (root == null) return;
-        inorder(root.left);
-        System.out.print(root.name + " ");
-        inorder(root.right);
+    static void printInorder(CatNode curNode) {
+        if (curNode == null) return;
+        printInorder(curNode.leftChild);
+        System.out.print(curNode.catName + " ");
+        printInorder(curNode.rightChild);
     }
 
-    static void preorder(Node root) {
-        if (root == null) return;
-        System.out.print(root.name + " ");
-        preorder(root.left);
-        preorder(root.right);
+    static void printPreorder(CatNode curNode) {
+        if (curNode == null) return;
+        System.out.print(curNode.catName + " ");
+        printPreorder(curNode.leftChild);
+        printPreorder(curNode.rightChild);
     }
 
-    static void postorder(Node root) {
-        if (root == null) return;
-        postorder(root.left);
-        postorder(root.right);
-        System.out.print(root.name + " ");
+    static void printPostorder(CatNode curNode) {
+        if (curNode == null) return;
+        printPostorder(curNode.leftChild);
+        printPostorder(curNode.rightChild);
+        System.out.print(curNode.catName + " ");
     }
 
     public static void main(String[] args) {
-        String[] categories = {
+        String[] catList = {
             "Electronics", "Books", "Home", "Apparel", "Sports",
             "Beauty", "Toys", "Grocery", "Kitchen", "Shoes",
             "Furniture", "Audio", "Cameras", "Watches", "Pets"
         };
 
-        Node root = null;
-        for (int i = 0; i < categories.length; i++) {
-            root = insert(root, categories[i]);
+        CatNode treeHead = null;
+        for (int pos = 0; pos < catList.length; pos++) {
+            treeHead = addCategory(treeHead, catList[pos]);
         }
 
         System.out.print("Inorder: ");
-        inorder(root);
+        printInorder(treeHead);
         System.out.println();
 
         System.out.print("Preorder: ");
-        preorder(root);
+        printPreorder(treeHead);
         System.out.println();
 
         System.out.print("Postorder: ");
-        postorder(root);
+        printPostorder(treeHead);
         System.out.println();
 
-        System.out.println("Search Kitchen: " + search(root, "Kitchen"));
-        System.out.println("Search Gaming: " + search(root, "Gaming"));
+        System.out.println("Search Kitchen: " + hasCategory(treeHead, "Kitchen"));
+        System.out.println("Search Gaming: " + hasCategory(treeHead, "Gaming"));
     }
 }
 

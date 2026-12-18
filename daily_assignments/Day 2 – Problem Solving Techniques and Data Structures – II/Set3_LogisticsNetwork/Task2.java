@@ -4,14 +4,14 @@ import java.util.HashSet;
 public class Task2 {
 
     public static void main(String[] args) {
-        HashMap<String, String> parcels = new HashMap<>();
-        parcels.put("TRK-1001", "In Transit at BOM");
-        parcels.put("TRK-1002", "Out for Delivery at BLR");
-        parcels.put("TRK-1003", "Sorted at DEL");
+        HashMap<String, String> trackingMap = new HashMap<>();
+        trackingMap.put("TRK-1001", "In Transit at BOM");
+        trackingMap.put("TRK-1002", "Out for Delivery at BLR");
+        trackingMap.put("TRK-1003", "Sorted at DEL");
 
-        System.out.println("Lookup TRK-1002: " + parcels.get("TRK-1002"));
+        System.out.println("Lookup TRK-1002: " + trackingMap.get("TRK-1002"));
 
-        String[][] scans = {
+        String[][] scanLogs = {
             {"TRK-1001", "DEL"},
             {"TRK-1001", "BOM"},
             {"TRK-1002", "BLR"},
@@ -20,11 +20,11 @@ public class Task2 {
             {"TRK-1002", "BLR"}
         };
 
-        HashSet<String> seen = new HashSet<>();
-        for (int i = 0; i < scans.length; i++) {
-            String key = scans[i][0] + "_" + scans[i][1];
-            if (!seen.add(key)) {
-                System.out.println("Scanned twice at same hub: " + scans[i][0] + " at " + scans[i][1]);
+        HashSet<String> hubPairs = new HashSet<>();
+        for (int row = 0; row < scanLogs.length; row++) {
+            String pairKey = scanLogs[row][0] + "_" + scanLogs[row][1];
+            if (!hubPairs.add(pairKey)) {
+                System.out.println("Scanned twice at same hub: " + scanLogs[row][0] + " at " + scanLogs[row][1]);
             }
         }
     }

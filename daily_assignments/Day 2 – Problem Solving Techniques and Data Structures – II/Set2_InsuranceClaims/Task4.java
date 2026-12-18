@@ -1,29 +1,29 @@
 public class Task4 {
 
-    static int longestStreak(int[] claims) {
-        int count = 0;
-        int max = 0;
-        for (int i = 0; i < claims.length; i++) {
-            if (claims[i] > 100) {
-                count++;
-                if (count > max) {
-                    max = count;
+    static int maxHighDays(int[] dailyCounts) {
+        int curRun = 0;
+        int bestRun = 0;
+        for (int day = 0; day < dailyCounts.length; day++) {
+            if (dailyCounts[day] > 100) {
+                curRun++;
+                if (curRun > bestRun) {
+                    bestRun = curRun;
                 }
             } else {
-                count = 0;
+                curRun = 0;
             }
         }
-        return max;
+        return bestRun;
     }
 
     public static void main(String[] args) {
-        int[] empty = {};
-        int[] noSpike = {40, 90, 100, 75};
-        int[] normal = {85, 110, 140, 135, 95, 120, 155, 180, 112, 90, 105};
+        int[] blankDays = {};
+        int[] lowDays = {40, 90, 100, 75};
+        int[] spikeDays = {85, 110, 140, 135, 95, 120, 155, 180, 112, 90, 105};
 
-        System.out.println("Empty input: " + longestStreak(empty));
-        System.out.println("All <= 100: " + longestStreak(noSpike));
-        System.out.println("Longest run > 100: " + longestStreak(normal) + " days");
+        System.out.println("Empty input: " + maxHighDays(blankDays));
+        System.out.println("All <= 100: " + maxHighDays(lowDays));
+        System.out.println("Longest run > 100: " + maxHighDays(spikeDays) + " days");
     }
 }
 

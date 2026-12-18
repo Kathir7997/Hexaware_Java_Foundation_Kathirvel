@@ -6,47 +6,47 @@ import java.util.Queue;
 
 public class Task3 {
 
-    static void shortestPathBFS(HashMap<String, ArrayList<String>> graph, String start, String end) {
-        if (!graph.containsKey(start) || !graph.containsKey(end)) {
+    static void findShortPath(HashMap<String, ArrayList<String>> stageMap, String beginStage, String goalStage) {
+        if (!stageMap.containsKey(beginStage) || !stageMap.containsKey(goalStage)) {
             System.out.println("Empty graph or missing stage.");
             return;
         }
-        HashMap<String, String> parent = new HashMap<>();
-        Queue<String> q = new LinkedList<>();
-        q.add(start);
-        parent.put(start, null);
+        HashMap<String, String> prevStage = new HashMap<>();
+        Queue<String> bfsQueue = new LinkedList<>();
+        bfsQueue.add(beginStage);
+        prevStage.put(beginStage, null);
 
-        while (!q.isEmpty()) {
-            String curr = q.poll();
-            if (curr.equals(end)) break;
-            for (String next : graph.get(curr)) {
-                if (!parent.containsKey(next)) {
-                    parent.put(next, curr);
-                    q.add(next);
+        while (!bfsQueue.isEmpty()) {
+            String active = bfsQueue.poll();
+            if (active.equals(goalStage)) break;
+            for (String nextStage : stageMap.get(active)) {
+                if (!prevStage.containsKey(nextStage)) {
+                    prevStage.put(nextStage, active);
+                    bfsQueue.add(nextStage);
                 }
             }
         }
 
-        if (!parent.containsKey(end)) {
+        if (!prevStage.containsKey(goalStage)) {
             System.out.println("No path found.");
             return;
         }
 
-        ArrayList<String> path = new ArrayList<>();
-        String step = end;
-        while (step != null) {
-            path.add(0, step);
-            step = parent.get(step);
+        ArrayList<String> route = new ArrayList<>();
+        String ptr = goalStage;
+        while (ptr != null) {
+            route.add(0, ptr);
+            ptr = prevStage.get(ptr);
         }
-        System.out.println("Shortest path: " + path);
+        System.out.println("Shortest path: " + route);
     }
 
-    static boolean hasLoop(HashMap<String, ArrayList<String>> graph) {
-        HashSet<String> visited = new HashSet<>();
-        HashSet<String> onPath = new HashSet<>();
-        for (String node : graph.keySet()) {
-            if (!visited.contains(node)) {
-                if (dfs(node, graph, visited, onPath)) {
+    static boolean detectCycle(HashMap<String, ArrayList<String>> stageMap) {
+        HashSet<String> doneSet = new HashSet<>();
+        HashSet<String> stackSet = new HashSet<>();
+        for (String stage : stageMap.keySet()) {
+            if (!doneSet.contains(stage)) {
+                if (dfsCheck(stage, stageMap, doneSet, stackSet)) {
                     return true;
                 }
             }
@@ -54,38 +54,38 @@ public class Task3 {
         return false;
     }
 
-    static boolean dfs(String curr, HashMap<String, ArrayList<String>> graph,
-                       HashSet<String> visited, HashSet<String> onPath) {
-        visited.add(curr);
-        onPath.add(curr);
-        for (String next : graph.get(curr)) {
-            if (onPath.contains(next)) return true;
-            if (!visited.contains(next) && dfs(next, graph, visited, onPath)) return true;
+    static boolean dfsCheck(String curStage, HashMap<String, ArrayList<String>> stageMap,
+                            HashSet<String> doneSet, HashSet<String> stackSet) {
+        doneSet.add(curStage);
+        stackSet.add(curStage);
+        for (String nextStage : stageMap.get(curStage)) {
+            if (stackSet.contains(nextStage)) return true;
+            if (!doneSet.contains(nextStage) && dfsCheck(nextStage, stageMap, doneSet, stackSet)) return true;
         }
-        onPath.remove(curr);
+        stackSet.remove(curStage);
         return false;
     }
 
     public static void main(String[] args) {
-        HashMap<String, ArrayList<String>> empty = new HashMap<>();
-        shortestPathBFS(empty, "registration", "settlement");
+        HashMap<String, ArrayList<String>> blankMap = new HashMap<>();
+        findShortPath(blankMap, "registration", "settlement");
 
-        String[] stages = {"registration", "assessment", "surveyor", "approval", "settlement"};
-        HashMap<String, ArrayList<String>> graph = new HashMap<>();
-        for (String s : stages) graph.put(s, new ArrayList<>());
+        String[] stageNames = {"registration", "assessment", "surveyor", "approval", "settlement"};
+        HashMap<String, ArrayList<String>> stageMap = new HashMap<>();
+        for (String name : stageNames) stageMap.put(name, new ArrayList<>());
 
-        graph.get("registration").add("assessment");
-        graph.get("registration").add("surveyor");
-        graph.get("assessment").add("surveyor");
-        graph.get("surveyor").add("approval");
-        graph.get("surveyor").add("settlement");
-        graph.get("approval").add("settlement");
+        stageMap.get("registration").add("assessment");
+        stageMap.get("registration").add("surveyor");
+        stageMap.get("assessment").add("surveyor");
+        stageMap.get("surveyor").add("approval");
+        stageMap.get("surveyor").add("settlement");
+        stageMap.get("approval").add("settlement");
 
-        shortestPathBFS(graph, "registration", "settlement");
-        System.out.println("Loop in workflow: " + hasLoop(graph));
+        findShortPath(stageMap, "registration", "settlement");
+        System.out.println("Loop in workflow: " + detectCycle(stageMap));
 
-        graph.get("approval").add("assessment");
-        System.out.println("Loop after adding cycle: " + hasLoop(graph));
+        stageMap.get("approval").add("assessment");
+        System.out.println("Loop after adding cycle: " + detectCycle(stageMap));
     }
 }
 
