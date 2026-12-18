@@ -5,8 +5,13 @@ import java.util.Scanner;
 
 public class Task1 {
 
+    static int linearCount = 0;
+    static int binaryCount = 0;
+
     static int findLinear(int[] orderNums, int key) {
+        linearCount = 0;
         for (int pos = 0; pos < orderNums.length; pos++) {
+            linearCount++;
             if (orderNums[pos] == key) {
                 return pos;
             }
@@ -15,10 +20,12 @@ public class Task1 {
     }
 
     static int findBinary(int[] orderNums, int key) {
+        binaryCount = 0;
         int start = 0;
         int end = orderNums.length - 1;
         while (start <= end) {
             int middle = (start + end) / 2;
+            binaryCount++;
             if (orderNums[middle] == key) {
                 return middle;
             } else if (orderNums[middle] < key) {
@@ -39,7 +46,9 @@ public class Task1 {
         Scanner fileReader = new Scanner(new File("orders.csv"));
         fileReader.nextLine();
         while (fileReader.hasNextLine()) {
-            String[] cols = fileReader.nextLine().split(",");
+            String line = fileReader.nextLine().trim();
+            if (line.isEmpty()) continue;
+            String[] cols = line.split(",");
             loadedIds.add(Integer.parseInt(cols[0]));
             buyerIds.add(cols[1]);
             orderPrices.add(Double.parseDouble(cols[2]));
@@ -52,47 +61,54 @@ public class Task1 {
             csvNums[k] = loadedIds.get(k);
         }
 
-        int foundPos = findBinary(csvNums, 1007);
-        System.out.println("Orders read from file: " + csvNums.length);
-        System.out.println("Order 1007 details -> Customer " + buyerIds.get(foundPos) + ", Amount Rs." + orderPrices.get(foundPos) + ", Time " + timeList.get(foundPos));
+        int targetId = 1007;
+        int linPos = findLinear(csvNums, targetId);
+        int linSteps = linearCount;
+        int binPos = findBinary(csvNums, targetId);
+        int binSteps = binaryCount;
 
-        int total = 50000;
-        int[] bigIds = new int[total];
-        for (int k = 0; k < total; k++) {
-            bigIds[k] = 1001 + k;
-        }
+        System.out.println("Total records in orders.csv: " + csvNums.length);
+        System.out.println("Order " + targetId + " details -> Customer " + buyerIds.get(binPos)
+                + ", Amount Rs." + orderPrices.get(binPos) + ", Time " + timeList.get(binPos));
+        System.out.println("Linear search count for " + targetId + ": " + linSteps + " checks (index " + linPos + ")");
+        System.out.println("Binary search count for " + targetId + ": " + binSteps + " checks (index " + binPos + ")");
 
+        int totalSearches = 1000;
         Random gen = new Random(31);
-        int[] searchKeys = new int[1000];
-        for (int k = 0; k < 1000; k++) {
-            searchKeys[k] = 1001 + gen.nextInt(total);
+        int[] searchKeys = new int[totalSearches];
+        for (int k = 0; k < totalSearches; k++) {
+            searchKeys[k] = csvNums[gen.nextInt(csvNums.length)];
         }
 
         long s1 = System.nanoTime();
         for (int key : searchKeys) {
-            findLinear(bigIds, key);
+            findLinear(csvNums, key);
         }
         long linNs = System.nanoTime() - s1;
 
         long s2 = System.nanoTime();
         for (int key : searchKeys) {
-            findBinary(bigIds, key);
+            findBinary(csvNums, key);
         }
         long binNs = System.nanoTime() - s2;
 
-        System.out.printf("Benchmark on 50,000 orders (1,000 searches) - Linear: %.3f ms%n", linNs / 1000000.0);
-        System.out.printf("Benchmark on 50,000 orders (1,000 searches) - Binary: %.3f ms%n", binNs / 1000000.0);
+        System.out.printf("Benchmark on %d CSV records (%d searches) - Linear: %.3f ms%n",
+                csvNums.length, totalSearches, linNs / 1000000.0);
+        System.out.printf("Benchmark on %d CSV records (%d searches) - Binary: %.3f ms%n",
+                csvNums.length, totalSearches, binNs / 1000000.0);
     }
 }
 
 /*
 output
-Orders read from file: 10
+Total records in orders.csv: 10
 Order 1007 details -> Customer C106, Amount Rs.2499.0, Time 09:18
-Benchmark on 50,000 orders (1,000 searches) - Linear: 22.099 ms
-Benchmark on 50,000 orders (1,000 searches) - Binary: 0.946 ms
+Linear search count for 1007: 7 checks (index 6)
+Binary search count for 1007: 4 checks (index 6)
+Benchmark on 10 CSV records (1000 searches) - Linear: 0.529 ms
+Benchmark on 10 CSV records (1000 searches) - Binary: 0.545 ms
 
-we need fast order lookup by id so i compared linear search and binary search
-linear search scans every order one by one while binary search cuts the sorted list in half
-on fifty thousand orders binary search finishes much faster because it checks only few steps
+we need fast order lookup from the csv file so i compared linear search and binary search
+linear search scans records one by one while binary search cuts the sorted csv array in half
+binary search takes fewer checks than linear search and stays much faster as records grow
 */

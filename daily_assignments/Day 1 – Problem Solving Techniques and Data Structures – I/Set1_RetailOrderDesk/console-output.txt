@@ -1,12 +1,14 @@
 === Set1_RetailOrderDesk - Task 1 ===
-Orders read from file: 10
+Total records in orders.csv: 10
 Order 1007 details -> Customer C106, Amount Rs.2499.0, Time 09:18
-Benchmark on 50,000 orders (1,000 searches) - Linear: 22.099 ms
-Benchmark on 50,000 orders (1,000 searches) - Binary: 0.946 ms
+Linear search count for 1007: 7 checks (index 6)
+Binary search count for 1007: 4 checks (index 6)
+Benchmark on 10 CSV records (1000 searches) - Linear: 0.529 ms
+Benchmark on 10 CSV records (1000 searches) - Binary: 0.545 ms
 
-we need fast order lookup by id so i compared linear search and binary search
-linear search scans every order one by one while binary search cuts the sorted list in half
-on fifty thousand orders binary search finishes much faster because it checks only few steps
+we need fast order lookup from the csv file so i compared linear search and binary search
+linear search scans records one by one while binary search cuts the sorted csv array in half
+binary search takes fewer checks than linear search and stays much faster as records grow
 
 === Set1_RetailOrderDesk - Task 2 ===
 Before sorting: [275.0, 640.0, 190.0, 820.0, 430.0, 510.0]
