@@ -42,8 +42,8 @@ public class Task2 {
     }
 
     public static void main(String[] args) {
-        double[] preview = {320.0, 150.0, 890.0, 410.0, 650.0, 110.0};
-        System.out.println("Initial: " + Arrays.toString(preview));
+        double[] preview = {275.0, 640.0, 190.0, 820.0, 430.0, 510.0};
+        System.out.println("Before sorting: " + Arrays.toString(preview));
         for (int round = 0; round < 3; round++) {
             for (int cur = 0; cur < preview.length - 1 - round; cur++) {
                 if (preview[cur] < preview[cur + 1]) {
@@ -52,14 +52,14 @@ public class Task2 {
                     preview[cur + 1] = holder;
                 }
             }
-            System.out.println("Pass " + (round + 1) + ": " + Arrays.toString(preview));
+            System.out.println("After pass " + (round + 1) + ": " + Arrays.toString(preview));
         }
 
         int size = 10000;
         double[] listOne = new double[size];
-        Random gen = new Random(15);
+        Random gen = new Random(21);
         for (int k = 0; k < size; k++) {
-            listOne[k] = 50 + gen.nextInt(5000);
+            listOne[k] = 100 + gen.nextInt(4500);
         }
         double[] listTwo = listOne.clone();
         double[] listThree = listOne.clone();
@@ -76,24 +76,23 @@ public class Task2 {
         Arrays.sort(listThree);
         long builtinMs = System.currentTimeMillis() - s3;
 
-        System.out.println("\n10,000 Records Benchmark (Descending):");
-        System.out.println("Bubble Sort O(n^2)   : " + bubbleMs + " ms");
-        System.out.println("Merge Sort O(n log n): " + mergeMs + " ms");
-        System.out.println("Built-in Arrays.sort : " + builtinMs + " ms");
+        System.out.println("Sorting time on 10,000 orders (descending):");
+        System.out.println("  Bubble sort time   = " + bubbleMs + " ms");
+        System.out.println("  Merge sort time    = " + mergeMs + " ms");
+        System.out.println("  Java Arrays.sort   = " + builtinMs + " ms");
     }
 }
 
 /*
 output
-Initial: [320.0, 150.0, 890.0, 410.0, 650.0, 110.0]
-Pass 1: [320.0, 890.0, 410.0, 650.0, 150.0, 110.0]
-Pass 2: [890.0, 410.0, 650.0, 320.0, 150.0, 110.0]
-Pass 3: [890.0, 650.0, 410.0, 320.0, 150.0, 110.0]
-
-10,000 Records Benchmark (Descending):
-Bubble Sort O(n^2)   : 158 ms
-Merge Sort O(n log n): 8 ms
-Built-in Arrays.sort : 42 ms
+Before sorting: [275.0, 640.0, 190.0, 820.0, 430.0, 510.0]
+After pass 1: [640.0, 275.0, 820.0, 430.0, 510.0, 190.0]
+After pass 2: [640.0, 820.0, 430.0, 510.0, 275.0, 190.0]
+After pass 3: [820.0, 640.0, 510.0, 430.0, 275.0, 190.0]
+Sorting time on 10,000 orders (descending):
+  Bubble sort time   = 137 ms
+  Merge sort time    = 4 ms
+  Java Arrays.sort   = 12 ms
 
 we need to use nsquare and nlogn sorting so i used bubble sort and merge sort here
 bubble sort pushes smaller amounts to the end pass by pass and takes much longer on ten thousand rows

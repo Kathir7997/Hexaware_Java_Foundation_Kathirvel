@@ -1,52 +1,50 @@
 === Set1_RetailOrderDesk - Task 1 ===
-Loaded orders from orders.csv: 10
-Lookup ID 1007 -> C106, Rs.2499.0 at 09:18
-50,000 records (1,000 lookups) Linear Search: 23.370 ms
-50,000 records (1,000 lookups) Binary Search: 0.923 ms
+Orders read from file: 10
+Order 1007 details -> Customer C106, Amount Rs.2499.0, Time 09:18
+Benchmark on 50,000 orders (1,000 searches) - Linear: 22.099 ms
+Benchmark on 50,000 orders (1,000 searches) - Binary: 0.946 ms
 
 we need fast order lookup by id so i compared linear search and binary search
 linear search scans every order one by one while binary search cuts the sorted list in half
 on fifty thousand orders binary search finishes much faster because it checks only few steps
 
 === Set1_RetailOrderDesk - Task 2 ===
-Initial: [320.0, 150.0, 890.0, 410.0, 650.0, 110.0]
-Pass 1: [320.0, 890.0, 410.0, 650.0, 150.0, 110.0]
-Pass 2: [890.0, 410.0, 650.0, 320.0, 150.0, 110.0]
-Pass 3: [890.0, 650.0, 410.0, 320.0, 150.0, 110.0]
-
-10,000 Records Benchmark (Descending):
-Bubble Sort O(n^2)   : 158 ms
-Merge Sort O(n log n): 8 ms
-Built-in Arrays.sort : 42 ms
+Before sorting: [275.0, 640.0, 190.0, 820.0, 430.0, 510.0]
+After pass 1: [640.0, 275.0, 820.0, 430.0, 510.0, 190.0]
+After pass 2: [640.0, 820.0, 430.0, 510.0, 275.0, 190.0]
+After pass 3: [820.0, 640.0, 510.0, 430.0, 275.0, 190.0]
+Sorting time on 10,000 orders (descending):
+  Bubble sort time   = 137 ms
+  Merge sort time    = 4 ms
+  Java Arrays.sort   = 12 ms
 
 we need to use nsquare and nlogn sorting so i used bubble sort and merge sort here
 bubble sort pushes smaller amounts to the end pass by pass and takes much longer on ten thousand rows
 merge sort splits and merges the list so it runs way faster like built in arrays sort
 
 === Set1_RetailOrderDesk - Task 3 ===
-Checking duplicate orders in orders.csv (same customer, amount, minute):
-Duplicate found -> 1004 matches 1001 (C101, Rs.450.00 at 09:05)
-Time Complexity : O(n)
-Space Complexity: O(n)
+Scanning orders.csv for duplicate submissions:
+Alert: Order 1004 is a duplicate of 1001 [Customer=C101, Price=Rs.450.00, Time=09:05]
+Average Time: O(n), Extra Space: O(n)
 
 we need to catch duplicate orders before payment so i used a hash map here
 each key combines customer id amount and minute so repeated submissions match in constant average time
 scanning all orders takes linear time and stores seen keys in linear space
 
 === Set1_RetailOrderDesk - Task 4 ===
-Custom Stack Undo: Edit 2: Discount coupon applied
-Built-in Stack Undo: Edit 2: Discount coupon applied
-Custom Queue Dispatch: Order 1001
-Built-in Queue Dispatch: Order 1001
+My Stack undo result     : Change 2: Item count set to 3
+Java Stack undo result   : Change 2: Item count set to 3
+My Queue next dispatch   : ORD-1005
+Java Queue next dispatch : ORD-1005
 
 we need undo last edit and fair order dispatch so i built custom stack and custom queue
 stack works last in first out for undo while queue works first in first out for dispatch
 built in java stack and linked list queue do the same job while handling resizing automatically
 
 === Set1_RetailOrderDesk - Task 5 ===
-Greedy for 468: [200, 200, 50, 10, 5, 2, 1]
-Greedy fails on {1, 6, 10} for 12: [10, 1, 1]
-DP optimal on {1, 6, 10} for 12  : [6, 6]
+Standard INR refund for Rs.743: [500, 200, 20, 20, 2, 1]
+Greedy result for Rs.12 with {1, 6, 10}: [10, 1, 1]
+DP best result for Rs.12 with {1, 6, 10}: [6, 6]
 
 we need minimum notes or coins for a refund so i tried greedy and dynamic programming
 greedy picks the biggest coin first and works for standard currency but fails on one six ten

@@ -64,7 +64,7 @@ public class Task2 {
 
     public static void main(String[] args) {
         int total = 5000;
-        Random gen = new Random(44);
+        Random gen = new Random(61);
         Visit[] listOne = new Visit[total];
         for (int k = 0; k < total; k++) {
             listOne[k] = new Visit(1 + gen.nextInt(4), 480 + gen.nextInt(420));
@@ -79,17 +79,17 @@ public class Task2 {
         sortByQuick(listTwo, 0, total - 1);
         long quickMs = System.currentTimeMillis() - s2;
 
-        System.out.println("5,000 Appointments Sorted (Urgency, then Arrival):");
-        System.out.println("Selection Sort -> swaps=" + selCount + ", time=" + selMs + " ms");
-        System.out.println("Quick Sort     -> swaps=" + qckCount + ", time=" + quickMs + " ms");
+        System.out.println("Sorted 5,000 hospital appointments:");
+        System.out.println("  Selection sort - Swaps: " + selCount + ", Time: " + selMs + " ms");
+        System.out.println("  Quick sort     - Swaps: " + qckCount + ", Time: " + quickMs + " ms");
     }
 }
 
 /*
 output
-5,000 Appointments Sorted (Urgency, then Arrival):
-Selection Sort -> swaps=4994, time=62 ms
-Quick Sort     -> swaps=45202, time=5 ms
+Sorted 5,000 hospital appointments:
+  Selection sort - Swaps: 4985, Time: 53 ms
+  Quick sort     - Swaps: 47162, Time: 6 ms
 
 we need to sort appointments by urgency and arrival time so i compared selection sort and quick sort
 selection sort uses fewer swaps because it swaps once per pass but scans in nsquare time

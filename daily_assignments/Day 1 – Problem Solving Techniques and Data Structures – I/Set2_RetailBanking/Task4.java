@@ -48,24 +48,24 @@ public class Task4 {
 
     public static void main(String[] args) {
         BacklogLine reviewLine = new BacklogLine();
-        reviewLine.pushBack("T502 - Duplicate hold");
-        reviewLine.pushBack("T506 - Duplicate hold");
-        System.out.println("Manual review FIFO first : " + reviewLine.popFront());
-        System.out.println("Manual review FIFO second: " + reviewLine.popFront());
+        reviewLine.pushBack("B802 - Duplicate alert");
+        reviewLine.pushBack("B806 - Duplicate alert");
+        System.out.println("First in backlog (FIFO) : " + reviewLine.popFront());
+        System.out.println("Next in backlog (FIFO)  : " + reviewLine.popFront());
 
         ReverseStack adjStack = new ReverseStack();
-        adjStack.push("ADJ1: Fee waiver +250");
-        adjStack.push("ADJ2: Hold -1499");
-        adjStack.push("ADJ3: Rebate +100");
-        System.out.println("Reversed last adjustment : " + adjStack.pop());
+        adjStack.push("ADJ-101: Refund +400");
+        adjStack.push("ADJ-102: Charge -2150");
+        adjStack.push("ADJ-103: Waiver +150");
+        System.out.println("Last adjustment undone  : " + adjStack.pop());
     }
 }
 
 /*
 output
-Manual review FIFO first : T502 - Duplicate hold
-Manual review FIFO second: T506 - Duplicate hold
-Reversed last adjustment : ADJ3: Rebate +100
+First in backlog (FIFO) : B802 - Duplicate alert
+Next in backlog (FIFO)  : B806 - Duplicate alert
+Last adjustment undone  : ADJ-103: Waiver +150
 
 we need to build queue and stack without collection classes so i used linked node pointers
 backlog line works first in first out so older alerts are reviewed before newer ones

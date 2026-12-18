@@ -47,22 +47,22 @@ public class Task4 {
 
     public static void main(String[] args) {
         WalkInLine walkIn = new WalkInLine();
-        walkIn.enqueue("Token-201");
-        walkIn.enqueue("Token-202");
-        System.out.println("Walk-in Token Queue FIFO: " + walkIn.dequeue());
+        walkIn.enqueue("OPD-301");
+        walkIn.enqueue("OPD-302");
+        System.out.println("Walk-in token served (FIFO): " + walkIn.dequeue());
 
         HistoryBox history = new HistoryBox();
-        history.push("PAT-10012");
-        history.push("PAT-10045");
-        history.push("PAT-10089");
-        System.out.println("Recent Patient Viewed LIFO: " + history.pop());
+        history.push("PT-20015");
+        history.push("PT-20048");
+        history.push("PT-20092");
+        System.out.println("Last viewed patient (LIFO) : " + history.pop());
     }
 }
 
 /*
 output
-Walk-in Token Queue FIFO: Token-201
-Recent Patient Viewed LIFO: PAT-10089
+Walk-in token served (FIFO): OPD-301
+Last viewed patient (LIFO) : PT-20092
 
 we need walk in tokens and recent history from scratch so i built queue and stack using nodes
 walk in queue gives first in first out order so patients are called in arrival order

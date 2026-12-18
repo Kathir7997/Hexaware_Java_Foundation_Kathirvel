@@ -14,7 +14,7 @@ public class Task2 {
         }
 
         public String toString() {
-            return txnCode + " (sec=" + postedSec + ", " + mode + " " + value + ")";
+            return txnCode + " [sec=" + postedSec + ", " + mode + " " + value + "]";
         }
     }
 
@@ -57,34 +57,34 @@ public class Task2 {
 
     public static void main(String[] args) {
         Entry[] listOne = {
-            new Entry("T104", 36900, "DEBIT", 350),
-            new Entry("T101", 32400, "CREDIT", 8000),
-            new Entry("T102", 32400, "DEBIT", 6500),
-            new Entry("T103", 32400, "DEBIT", 250),
-            new Entry("T100", 30600, "DEBIT", 120)
+            new Entry("TX204", 39600, "DEBIT", 450),
+            new Entry("TX201", 34200, "CREDIT", 9500),
+            new Entry("TX202", 34200, "DEBIT", 7200),
+            new Entry("TX203", 34200, "DEBIT", 300),
+            new Entry("TX200", 31500, "DEBIT", 180)
         };
         Entry[] listTwo = listOne.clone();
 
         insertionByTime(listOne);
         mergeByTime(listTwo, 0, listTwo.length - 1);
 
-        System.out.println("Sorted Statement (T101 CREDIT stays before T102/T103 DEBIT at sec=32400):");
+        System.out.println("Ordered statement keeping same-timestamp order:");
         double runningBal = 0;
         for (Entry row : listTwo) {
             runningBal += row.mode.equals("CREDIT") ? row.value : -row.value;
-            System.out.println("  " + row + " -> Balance: " + runningBal);
+            System.out.println("  " + row + " => Running Bal: " + runningBal);
         }
     }
 }
 
 /*
 output
-Sorted Statement (T101 CREDIT stays before T102/T103 DEBIT at sec=32400):
-  T100 (sec=30600, DEBIT 120.0) -> Balance: -120.0
-  T101 (sec=32400, CREDIT 8000.0) -> Balance: 7880.0
-  T102 (sec=32400, DEBIT 6500.0) -> Balance: 1380.0
-  T103 (sec=32400, DEBIT 250.0) -> Balance: 1130.0
-  T104 (sec=36900, DEBIT 350.0) -> Balance: 780.0
+Ordered statement keeping same-timestamp order:
+  TX200 [sec=31500, DEBIT 180.0] => Running Bal: -180.0
+  TX201 [sec=34200, CREDIT 9500.0] => Running Bal: 9320.0
+  TX202 [sec=34200, DEBIT 7200.0] => Running Bal: 2120.0
+  TX203 [sec=34200, DEBIT 300.0] => Running Bal: 1820.0
+  TX204 [sec=39600, DEBIT 450.0] => Running Bal: 1370.0
 
 we need to sort customer statements without reordering entries that share the same timestamp
 both insertion sort and merge sort are stable so credit stays before debit at the same time

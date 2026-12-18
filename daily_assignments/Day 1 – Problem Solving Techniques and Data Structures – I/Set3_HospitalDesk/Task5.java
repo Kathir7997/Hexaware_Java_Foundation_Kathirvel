@@ -55,17 +55,17 @@ public class Task5 {
             {660, 690}
         };
 
-        System.out.println("DP Optimal Max Appointments : " + bestDpCount(shiftSlots.clone()));
-        System.out.println("Greedy Earliest Finish      : " + greedyByFinish(shiftSlots.clone()));
-        System.out.println("Greedy Earliest Start       : " + greedyByStart(shiftSlots.clone()));
+        System.out.println("Maximum appointments (DP)         : " + bestDpCount(shiftSlots.clone()));
+        System.out.println("Greedy by earliest finish time    : " + greedyByFinish(shiftSlots.clone()));
+        System.out.println("Greedy by earliest start time     : " + greedyByStart(shiftSlots.clone()));
     }
 }
 
 /*
 output
-DP Optimal Max Appointments : 4
-Greedy Earliest Finish      : 4
-Greedy Earliest Start       : 2
+Maximum appointments (DP)         : 4
+Greedy by earliest finish time    : 4
+Greedy by earliest start time     : 2
 
 we need maximum non overlapping appointments in a shift so i used dynamic programming here
 dynamic programming checks taking or skipping each slot after finding the last non overlapping one

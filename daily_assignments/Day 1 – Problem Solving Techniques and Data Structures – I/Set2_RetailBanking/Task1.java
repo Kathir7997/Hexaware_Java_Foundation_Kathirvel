@@ -28,7 +28,7 @@ public class Task1 {
         int total = 100000;
         int[] txnIds = new int[total];
         for (int k = 0; k < total; k++) {
-            txnIds[k] = 500001 + k;
+            txnIds[k] = 700001 + k;
         }
 
         findBinary(txnIds, txnIds[(total - 1) / 2]);
@@ -49,19 +49,19 @@ public class Task1 {
             linSum += checks;
         }
 
-        System.out.println("100,000 Sorted Transaction IDs:");
-        System.out.println("Best Case    -> Binary: " + binBest + " cmp | Linear: " + linBest + " cmp");
-        System.out.println("Average Case -> Binary: " + (binSum / 1000.0) + " cmps | Linear: " + (linSum / 1000.0) + " cmps");
-        System.out.println("Worst Case   -> Binary: " + binWorst + " cmps | Linear: " + linWorst + " cmps");
+        System.out.println("Comparison count over 100,000 transaction IDs:");
+        System.out.println("  Best case    - Binary: " + binBest + ", Linear: " + linBest);
+        System.out.println("  Average case - Binary: " + (binSum / 1000.0) + ", Linear: " + (linSum / 1000.0));
+        System.out.println("  Worst case   - Binary: " + binWorst + ", Linear: " + linWorst);
     }
 }
 
 /*
 output
-100,000 Sorted Transaction IDs:
-Best Case    -> Binary: 1 cmp | Linear: 1 cmp
-Average Case -> Binary: 15.734 cmps | Linear: 49951.0 cmps
-Worst Case   -> Binary: 17 cmps | Linear: 100000 cmps
+Comparison count over 100,000 transaction IDs:
+  Best case    - Binary: 1, Linear: 1
+  Average case - Binary: 15.734, Linear: 49951.0
+  Worst case   - Binary: 17, Linear: 100000
 
 we need to count comparisons on one lakh sorted transaction ids so i tested binary and linear search
 binary search takes at most seventeen comparisons in worst case because each step halves the list

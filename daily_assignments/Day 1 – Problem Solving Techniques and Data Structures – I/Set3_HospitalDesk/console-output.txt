@@ -1,45 +1,45 @@
 === Set3_HospitalDesk - Task 1 ===
-Patient Records: 20000
-1,000 lookups Linear Search: 22.565 ms
-1,000 lookups Binary Search: 0.916 ms
+Total patient records: 20000
+1,000 lookups using Linear Search: 24.277 ms
+1,000 lookups using Binary Search: 0.963 ms
 
 we need fast patient lookup across twenty thousand records so i compared linear and binary search
 linear search scans up to twenty thousand records per query while binary search needs at most fifteen checks
 running one thousand lookups shows binary search is many times faster on sorted patient ids
 
 === Set3_HospitalDesk - Task 2 ===
-5,000 Appointments Sorted (Urgency, then Arrival):
-Selection Sort -> swaps=4994, time=62 ms
-Quick Sort     -> swaps=45202, time=5 ms
+Sorted 5,000 hospital appointments:
+  Selection sort - Swaps: 4985, Time: 53 ms
+  Quick sort     - Swaps: 47162, Time: 6 ms
 
 we need to sort appointments by urgency and arrival time so i compared selection sort and quick sort
 selection sort uses fewer swaps because it swaps once per pass but scans in nsquare time
 quick sort does more swaps during partitioning yet finishes much faster on five thousand rows
 
 === Set3_HospitalDesk - Task 3 ===
-Checking sample double-booked slots:
-Double booking found -> P101_09:00
-Double booking found -> P104_10:00
-20,000 Bookings (conflicts=15000/15000):
-HashSet O(n)    : 8 ms
-List Scan O(n^2): 386 ms
+Sample double-booking check:
+  Conflict detected -> PT-01_09:30
+  Conflict detected -> PT-04_10:30
+20,000 bookings check (conflicts=15000/15000):
+  HashSet time   : 10 ms
+  List scan time : 323 ms
 
 we need to prevent double booked slots quickly so i used a hash set keyed by patient and slot
 a nested list scan checks every earlier booking in nsquare time which stalls at high volume
 hash set detects every conflict in constant average time per booking
 
 === Set3_HospitalDesk - Task 4 ===
-Walk-in Token Queue FIFO: Token-201
-Recent Patient Viewed LIFO: PAT-10089
+Walk-in token served (FIFO): OPD-301
+Last viewed patient (LIFO) : PT-20092
 
 we need walk in tokens and recent history from scratch so i built queue and stack using nodes
 walk in queue gives first in first out order so patients are called in arrival order
 recent history stack gives last in first out order so the last viewed patient comes back first
 
 === Set3_HospitalDesk - Task 5 ===
-DP Optimal Max Appointments : 4
-Greedy Earliest Finish      : 4
-Greedy Earliest Start       : 2
+Maximum appointments (DP)         : 4
+Greedy by earliest finish time    : 4
+Greedy by earliest start time     : 2
 
 we need maximum non overlapping appointments in a shift so i used dynamic programming here
 dynamic programming checks taking or skipping each slot after finding the last non overlapping one

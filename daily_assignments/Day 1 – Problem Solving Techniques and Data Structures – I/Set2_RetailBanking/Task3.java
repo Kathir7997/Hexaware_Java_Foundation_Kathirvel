@@ -19,16 +19,16 @@ public class Task3 {
 
     public static void main(String[] args) {
         CardTxn[] txns = {
-            new CardTxn("T501", "A101", 1499.0, "Amazon", 33000),
-            new CardTxn("T502", "A101", 1499.0, "Amazon", 33042),
-            new CardTxn("T503", "A101", 1499.0, "Amazon", 33150),
-            new CardTxn("T504", "A202", 850.0, "Shell", 33300),
-            new CardTxn("T505", "A303", 420.0, "BigMart", 33610),
-            new CardTxn("T506", "A303", 420.0, "BigMart", 33660)
+            new CardTxn("B801", "AC-11", 2150.0, "Flipkart", 34000),
+            new CardTxn("B802", "AC-11", 2150.0, "Flipkart", 34038),
+            new CardTxn("B803", "AC-11", 2150.0, "Flipkart", 34180),
+            new CardTxn("B804", "AC-22", 640.0, "HPCL", 34300),
+            new CardTxn("B805", "AC-33", 890.0, "DMart", 34510),
+            new CardTxn("B806", "AC-33", 890.0, "DMart", 34555)
         };
 
         HashMap<String, ArrayList<Integer>> seenTimes = new HashMap<>();
-        System.out.println("Checking duplicate postings within 60 seconds:");
+        System.out.println("Duplicate card postings within 60 seconds:");
 
         for (CardTxn item : txns) {
             String bucketKey = item.acctNo + "_" + item.amt + "_" + item.shopName;
@@ -38,7 +38,7 @@ public class Task3 {
             for (int earlier : seenTimes.get(bucketKey)) {
                 int diff = Math.abs(item.secTime - earlier);
                 if (diff <= 60) {
-                    System.out.println("Duplicate alert -> " + item.txnId + " (" + item.acctNo + ", " + item.shopName + ", gap=" + diff + "s)");
+                    System.out.println("  Flagged: " + item.txnId + " (" + item.acctNo + ", " + item.shopName + ", " + diff + "s apart)");
                 }
             }
             seenTimes.get(bucketKey).add(item.secTime);
@@ -48,9 +48,9 @@ public class Task3 {
 
 /*
 output
-Checking duplicate postings within 60 seconds:
-Duplicate alert -> T502 (A101, Amazon, gap=42s)
-Duplicate alert -> T506 (A303, BigMart, gap=50s)
+Duplicate card postings within 60 seconds:
+  Flagged: B802 (AC-11, Flipkart, 38s apart)
+  Flagged: B806 (AC-33, DMart, 45s apart)
 
 we need to detect duplicate postings within sixty seconds so i used a hash map here
 each key groups transactions with the same account amount and merchant in constant average time

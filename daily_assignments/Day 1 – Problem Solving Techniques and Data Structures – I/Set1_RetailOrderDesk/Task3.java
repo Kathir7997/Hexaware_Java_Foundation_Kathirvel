@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Task3 {
 
     public static void main(String[] args) throws Exception {
-        System.out.println("Checking duplicate orders in orders.csv (same customer, amount, minute):");
+        System.out.println("Scanning orders.csv for duplicate submissions:");
 
         HashMap<String, String> dupMap = new HashMap<>();
         Scanner fileReader = new Scanner(new File("orders.csv"));
@@ -19,25 +19,23 @@ public class Task3 {
 
             String dupKey = buyer + "_" + price + "_" + minute;
             if (dupMap.containsKey(dupKey)) {
-                System.out.println("Duplicate found -> " + ordNum + " matches " + dupMap.get(dupKey)
-                        + " (" + buyer + ", Rs." + price + " at " + minute + ")");
+                System.out.println("Alert: Order " + ordNum + " is a duplicate of " + dupMap.get(dupKey)
+                        + " [Customer=" + buyer + ", Price=Rs." + price + ", Time=" + minute + "]");
             } else {
                 dupMap.put(dupKey, ordNum);
             }
         }
         fileReader.close();
 
-        System.out.println("Time Complexity : O(n)");
-        System.out.println("Space Complexity: O(n)");
+        System.out.println("Average Time: O(n), Extra Space: O(n)");
     }
 }
 
 /*
 output
-Checking duplicate orders in orders.csv (same customer, amount, minute):
-Duplicate found -> 1004 matches 1001 (C101, Rs.450.00 at 09:05)
-Time Complexity : O(n)
-Space Complexity: O(n)
+Scanning orders.csv for duplicate submissions:
+Alert: Order 1004 is a duplicate of 1001 [Customer=C101, Price=Rs.450.00, Time=09:05]
+Average Time: O(n), Extra Space: O(n)
 
 we need to catch duplicate orders before payment so i used a hash map here
 each key combines customer id amount and minute so repeated submissions match in constant average time

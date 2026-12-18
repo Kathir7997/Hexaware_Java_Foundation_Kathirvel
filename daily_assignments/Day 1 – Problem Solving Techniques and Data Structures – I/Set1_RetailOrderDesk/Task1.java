@@ -53,8 +53,8 @@ public class Task1 {
         }
 
         int foundPos = findBinary(csvNums, 1007);
-        System.out.println("Loaded orders from orders.csv: " + csvNums.length);
-        System.out.println("Lookup ID 1007 -> " + buyerIds.get(foundPos) + ", Rs." + orderPrices.get(foundPos) + " at " + timeList.get(foundPos));
+        System.out.println("Orders read from file: " + csvNums.length);
+        System.out.println("Order 1007 details -> Customer " + buyerIds.get(foundPos) + ", Amount Rs." + orderPrices.get(foundPos) + ", Time " + timeList.get(foundPos));
 
         int total = 50000;
         int[] bigIds = new int[total];
@@ -62,7 +62,7 @@ public class Task1 {
             bigIds[k] = 1001 + k;
         }
 
-        Random gen = new Random(25);
+        Random gen = new Random(31);
         int[] searchKeys = new int[1000];
         for (int k = 0; k < 1000; k++) {
             searchKeys[k] = 1001 + gen.nextInt(total);
@@ -80,17 +80,17 @@ public class Task1 {
         }
         long binNs = System.nanoTime() - s2;
 
-        System.out.printf("50,000 records (1,000 lookups) Linear Search: %.3f ms%n", linNs / 1000000.0);
-        System.out.printf("50,000 records (1,000 lookups) Binary Search: %.3f ms%n", binNs / 1000000.0);
+        System.out.printf("Benchmark on 50,000 orders (1,000 searches) - Linear: %.3f ms%n", linNs / 1000000.0);
+        System.out.printf("Benchmark on 50,000 orders (1,000 searches) - Binary: %.3f ms%n", binNs / 1000000.0);
     }
 }
 
 /*
 output
-Loaded orders from orders.csv: 10
-Lookup ID 1007 -> C106, Rs.2499.0 at 09:18
-50,000 records (1,000 lookups) Linear Search: 23.370 ms
-50,000 records (1,000 lookups) Binary Search: 0.923 ms
+Orders read from file: 10
+Order 1007 details -> Customer C106, Amount Rs.2499.0, Time 09:18
+Benchmark on 50,000 orders (1,000 searches) - Linear: 22.099 ms
+Benchmark on 50,000 orders (1,000 searches) - Binary: 0.946 ms
 
 we need fast order lookup by id so i compared linear search and binary search
 linear search scans every order one by one while binary search cuts the sorted list in half

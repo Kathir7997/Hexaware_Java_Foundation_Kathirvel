@@ -34,26 +34,26 @@ public class Task5 {
     public static void main(String[] args) {
         int total = 100000;
         double[] dayAmts = new double[total];
-        Random gen = new Random(55);
+        Random gen = new Random(72);
         for (int k = 0; k < total; k++) {
-            dayAmts[k] = 10 + gen.nextInt(49990);
+            dayAmts[k] = 25 + gen.nextInt(49975);
         }
 
         double[] bruteAns = linearScan(dayAmts);
         divideCmp = 0;
         double[] dcAns = splitFind(dayAmts, 0, total - 1);
 
-        System.out.println("Brute Force      -> min=" + bruteAns[0] + ", max=" + bruteAns[1] + ", comparisons=" + scanCmp);
-        System.out.println("Divide & Conquer -> min=" + dcAns[0] + ", max=" + dcAns[1] + ", comparisons=" + divideCmp);
-        System.out.println("Comparisons saved: " + (scanCmp - divideCmp));
+        System.out.println("Linear scan      - Min: " + bruteAns[0] + ", Max: " + bruteAns[1] + ", Checks: " + scanCmp);
+        System.out.println("Divide & conquer - Min: " + dcAns[0] + ", Max: " + dcAns[1] + ", Checks: " + divideCmp);
+        System.out.println("Saved comparisons: " + (scanCmp - divideCmp));
     }
 }
 
 /*
 output
-Brute Force      -> min=10.0, max=49999.0, comparisons=199998
-Divide & Conquer -> min=10.0, max=49999.0, comparisons=165534
-Comparisons saved: 34464
+Linear scan      - Min: 25.0, Max: 49999.0, Checks: 199998
+Divide & conquer - Min: 25.0, Max: 49999.0, Checks: 165534
+Saved comparisons: 34464
 
 we need highest and lowest transaction amounts with fewer comparisons so i used divide and conquer
 splitting the array into pairs and combining left and right min max reduces total comparisons

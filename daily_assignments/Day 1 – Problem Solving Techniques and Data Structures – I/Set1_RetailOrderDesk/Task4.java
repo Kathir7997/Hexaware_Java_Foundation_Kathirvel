@@ -33,33 +33,33 @@ public class Task4 {
 
     public static void main(String[] args) {
         UndoBox undoBox = new UndoBox();
-        undoBox.push("Edit 1: Shipping address updated");
-        undoBox.push("Edit 2: Discount coupon applied");
-        System.out.println("Custom Stack Undo: " + undoBox.pop());
+        undoBox.push("Change 1: Pin code updated");
+        undoBox.push("Change 2: Item count set to 3");
+        System.out.println("My Stack undo result     : " + undoBox.pop());
 
         Stack<String> javaStack = new Stack<>();
-        javaStack.push("Edit 1: Shipping address updated");
-        javaStack.push("Edit 2: Discount coupon applied");
-        System.out.println("Built-in Stack Undo: " + javaStack.pop());
+        javaStack.push("Change 1: Pin code updated");
+        javaStack.push("Change 2: Item count set to 3");
+        System.out.println("Java Stack undo result   : " + javaStack.pop());
 
         DispatchLine dispatchLine = new DispatchLine();
-        dispatchLine.enqueue("Order 1001");
-        dispatchLine.enqueue("Order 1002");
-        System.out.println("Custom Queue Dispatch: " + dispatchLine.dequeue());
+        dispatchLine.enqueue("ORD-1005");
+        dispatchLine.enqueue("ORD-1006");
+        System.out.println("My Queue next dispatch   : " + dispatchLine.dequeue());
 
         Queue<String> javaQueue = new LinkedList<>();
-        javaQueue.add("Order 1001");
-        javaQueue.add("Order 1002");
-        System.out.println("Built-in Queue Dispatch: " + javaQueue.poll());
+        javaQueue.add("ORD-1005");
+        javaQueue.add("ORD-1006");
+        System.out.println("Java Queue next dispatch : " + javaQueue.poll());
     }
 }
 
 /*
 output
-Custom Stack Undo: Edit 2: Discount coupon applied
-Built-in Stack Undo: Edit 2: Discount coupon applied
-Custom Queue Dispatch: Order 1001
-Built-in Queue Dispatch: Order 1001
+My Stack undo result     : Change 2: Item count set to 3
+Java Stack undo result   : Change 2: Item count set to 3
+My Queue next dispatch   : ORD-1005
+Java Queue next dispatch : ORD-1005
 
 we need undo last edit and fair order dispatch so i built custom stack and custom queue
 stack works last in first out for undo while queue works first in first out for dispatch
