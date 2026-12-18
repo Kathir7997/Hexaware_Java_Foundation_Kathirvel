@@ -1,0 +1,45 @@
+=== Set1_EcommerceCatalogue - Task 1 ===
+Inorder: Apparel Audio Beauty Books Cameras Electronics Furniture Grocery Home Kitchen Pets Shoes Sports Toys Watches 
+Preorder: Electronics Books Apparel Beauty Audio Cameras Home Grocery Furniture Sports Kitchen Shoes Pets Toys Watches 
+Postorder: Audio Beauty Apparel Cameras Books Furniture Grocery Pets Shoes Kitchen Watches Toys Sports Home Electronics 
+Search Kitchen: true
+Search Gaming: false
+
+we need fast searching and sorted category listing so i have used binary search tree here
+we insert fifteen product categories and traverse them in inorder preorder and postorder
+searching takes logarithmic time on average because each step skips half the remaining tree
+
+=== Set1_EcommerceCatalogue - Task 2 ===
+Collision at bucket 4: SKU-101 and SKU-106
+Lookup SKU-106: 105
+100,000 lookups Custom HashTable: 18 ms
+100,000 lookups Built-in HashMap: 7 ms
+
+we need instant sku lookup so i have used hashing with chaining in a small bucket array
+when two skus map to the same bucket index chaining stores both nodes in a linked list
+then we compare with built in hash map on one lakh skus and built in map is faster
+
+=== Set1_EcommerceCatalogue - Task 3 ===
+Deployment order: [auth, cart, pricing, inventory, payment, notification]
+Circular dependency found!
+
+we need to deploy services only after their dependencies finish so i used a directed graph
+using bfs with indegree counts gives a valid deployment order in linear time
+if any service cannot reach zero indegree then there is a circular dependency blocking deployment
+
+=== Set1_EcommerceCatalogue - Task 4 ===
+Busiest 3-hour window starts at hour: 18:0
+Max requests in 3 hours: 120883
+
+we need the busiest three hour window across the whole day so i used sliding window
+instead of adding one hundred eighty minutes again every time we add the new minute and remove the oldest
+this keeps the total running time linear across all minutes of the day
+
+=== Set1_EcommerceCatalogue - Task 5 ===
+Pairs adding up to 1000:
+150 + 850 = 1000
+250 + 750 = 1000
+
+we need all pairs that equal the gift card amount from a sorted list so i used two pointers
+one pointer starts at the smallest value and the other starts at the largest value
+moving the pointers inward based on the sum finds all valid pairs in one single pass

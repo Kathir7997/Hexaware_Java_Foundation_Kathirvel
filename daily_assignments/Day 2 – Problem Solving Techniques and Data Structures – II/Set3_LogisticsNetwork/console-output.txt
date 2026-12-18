@@ -1,0 +1,54 @@
+=== Set3_LogisticsNetwork - Task 1 ===
+Search DEL: true
+Search GOA: false
+Height (mixed order) : 3
+Height (sorted order): 8
+Sorted input creates a skewed tree, making search O(n).
+
+we need to store hub codes in a binary search tree and check how insertion order changes height
+a mixed insertion order keeps the tree short while sorted hub codes build a skewed one sided chain
+because a skewed tree has linear height searching sorted input drops to linear time
+
+=== Set3_LogisticsNetwork - Task 2 ===
+Lookup TRK-1002: Out for Delivery at BLR
+Scanned twice at same hub: TRK-1001 at BOM
+Scanned twice at same hub: TRK-1002 at BLR
+
+we need fast parcel status lookup so i stored tracking numbers inside a hash map
+to catch parcels scanned twice at the same hub i combined tracking id and hub code in a hash set
+if adding that pair fails we immediately know the parcel was scanned twice at that same hub
+
+=== Set3_LogisticsNetwork - Task 3 ===
+Adjacency List:
+  DEL -> [JAI, CCU]
+  JAI -> [DEL, AMD]
+  AMD -> [JAI, BOM]
+  BOM -> [AMD, PNQ]
+  PNQ -> [BOM, HYD]
+  HYD -> [PNQ, BLR, CCU, MAA]
+  BLR -> [HYD, MAA, COK]
+  MAA -> [BLR, HYD]
+  COK -> [BLR]
+  CCU -> [DEL, HYD]
+Fewest-hop route: [DEL, CCU, HYD, BLR, COK] (4 hops)
+Reachable from DEL (DFS): [DEL, JAI, AMD, BOM, PNQ, HYD, BLR, MAA, COK, CCU]
+
+we need to represent ten hubs and direct routes so i used an adjacency list graph
+breadth first search finds the route with the fewest hops between two hubs in linear time
+depth first search visits all hubs reachable from the central depot by exploring each branch fully
+
+=== Set3_LogisticsNetwork - Task 4 ===
+Best 4-hour window: hour 9 to 12
+Highest average: 481.25
+
+we need the four hour block with the highest average parcels so i used a fixed sliding window
+we slide the four hour sum forward one hour at a time by adding the next hour and subtracting the old one
+dividing the highest four hour sum by four gives the maximum average in linear time
+
+=== Set3_LogisticsNetwork - Task 5 ===
+DEL -> BOM -> HYD -> bom - del -> true
+DEL -> BOM -> BLR -> MAA -> false
+
+we need to check if a route of hub codes reads the same forward and backward so i used two pointers
+first we split the route text by separators to extract only the hub codes into an array
+then two pointers compare from both ends ignoring letter case until they meet in the middle

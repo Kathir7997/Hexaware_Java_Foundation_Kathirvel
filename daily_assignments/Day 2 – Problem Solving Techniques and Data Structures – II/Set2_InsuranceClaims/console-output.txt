@@ -1,0 +1,48 @@
+=== Set2_InsuranceClaims - Task 1 ===
+Search in empty tree: false
+Inorder: 501 502 503 504 506 507 508 
+Preorder: 504 502 501 503 507 506 508 
+Postorder: 501 503 502 506 508 507 504 
+Search 503: true
+Inorder traversal gives claims in sorted order.
+
+we need to store and search claim ids so i used a binary search tree with insert and search
+inorder traversal visits left subtree then root then right subtree so it prints claims in sorted order
+i also tested an empty tree search and duplicate claim insertion to make sure both work safely
+
+=== Set2_InsuranceClaims - Task 2 ===
+Empty claims list.
+Duplicate found: CLM-102 matches CLM-101
+Duplicate found: CLM-104 matches CLM-103
+Collisions are handled by storing multiple entries in the same bucket (chaining).
+
+we need to catch duplicate claims even with different letter case or extra spaces so i normalized the key
+storing normalized policy number and date in a hash map checks duplicates in constant average time
+hash map handles collisions by chaining entries inside the same bucket and tested empty input too
+
+=== Set2_InsuranceClaims - Task 3 ===
+Empty graph or missing stage.
+Shortest path: [registration, surveyor, settlement]
+Loop in workflow: false
+Loop after adding cycle: true
+
+we need the fewest stages from registration to settlement so i modeled the workflow as a directed graph
+breadth first search finds the shortest path in unweighted graphs and depth first search checks for loops
+i also tested an empty graph and added a backward edge to verify loop detection works
+
+=== Set2_InsuranceClaims - Task 4 ===
+Empty input: 0
+All <= 100: 0
+Longest run > 100: 4 days
+
+we need the longest streak of days where claims crossed hundred so i used a sliding window counter
+when daily claims stay above hundred the window grows and otherwise the streak resets back to zero
+i tested empty input and low claim days along with normal spike days in linear time
+
+=== Set2_InsuranceClaims - Task 5 ===
+With empty list: [101, 105, 108, 112, 120]
+Merged claims  : [101, 102, 105, 105, 108, 110, 112, 115, 120, 125]
+
+we need to combine two already sorted claim lists without sorting again so i used two pointers
+we compare the current elements from both lists and copy the smaller one into the merged array
+this finishes in linear time and handles empty input lists without extra sorting overhead
