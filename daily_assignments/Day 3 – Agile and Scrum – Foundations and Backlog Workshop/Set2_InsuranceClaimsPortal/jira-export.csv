@@ -1,0 +1,19 @@
+Issue Key,Issue Type,Epic Link,Summary,Priority,Story Points,Status
+SS-E1,Epic,,Claim Registration,Highest,,To Do
+SS-E2,Epic,,Document Upload,Highest,,To Do
+SS-E3,Epic,,Claim Tracking,High,,To Do
+SS-E4,Epic,,Settlement Notifications,Medium,,To Do
+SS-1,Story,SS-E1,Verify active policy and DOB,Highest,2,In Progress
+SS-2,Story,SS-E1,Enter incident details and submit claim,Highest,5,To Do
+SS-3,Story,SS-E1,Save incomplete claim as draft,Medium,3,To Do
+SS-13A,Story,SS-E2,Upload single PDF or JPG file up to 5 MB,High,5,To Do
+SS-13B,Story,SS-E2,View file list and delete wrong upload,Medium,2,To Do
+SS-13C,Story,SS-E2,Claims officer downloads uploaded proof,High,3,To Do
+SS-5,Story,SS-E2,Show upload progress bar and retry on drop,Medium,3,To Do
+SS-7,Story,SS-E3,View live claim stage timeline,High,3,To Do
+SS-8,Story,SS-E3,View officer comments and missing-doc requests,Medium,3,To Do
+SS-9,Story,SS-E3,Officer filters claims by status and date,Medium,3,To Do
+SS-10A,Story,SS-E4,Send email on claim approval or rejection,High,3,To Do
+SS-10B,Story,SS-E4,Send SMS alert on claim decision,Medium,5,To Do
+SS-11,Story,SS-E4,Downloadable settlement breakdown PDF,Medium,5,To Do
+SS-12,Story,SS-E4,Bank payout transfer confirmation alert,High,3,To Do

@@ -1,0 +1,17 @@
+Issue Key,Issue Type,Epic Link,Summary,Priority,Story Points,Status
+CP-E1,Epic,,Booking,Highest,,To Do
+CP-E2,Epic,,Rescheduling and Cancellation,High,,To Do
+CP-E3,Epic,,Reminders,High,,To Do
+CP-E4,Epic,,Doctor Schedule Management,High,,To Do
+CP-1,Story,CP-E1,Search doctors by specialty and view slots,Highest,3,In Progress
+CP-2,Story,CP-E1,Book open slot and handle slot-taken check,Highest,5,To Do
+CP-3,Story,CP-E1,Book appointment for family member,Medium,5,To Do
+CP-4,Story,CP-E2,Move existing booking to another free slot,High,5,To Do
+CP-5,Story,CP-E2,Cancel booked appointment and free slot,Highest,2,To Do
+CP-6,Story,CP-E2,Optimize slot screen to load under 2 seconds,Medium,2,To Do
+CP-7,Story,CP-E3,Send reminder alerts before visit,High,5,To Do
+CP-8,Story,CP-E3,Opt out of SMS reminders,Low,2,To Do
+CP-9,Story,CP-E3,Mark appointment Confirmed via reminder tap,Low,3,To Do
+CP-10,Story,CP-E4,Doctor sets daily clinic hours and slot length,Highest,3,To Do
+CP-11,Story,CP-E4,Doctor blocks emergency or leave hours,Medium,3,To Do
+CP-12,Story,CP-E4,Admin views booked and free slots per doctor,Medium,2,To Do

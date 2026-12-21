@@ -1,0 +1,19 @@
+Issue Key,Issue Type,Epic Link,Summary,Priority,Story Points,Status
+FB-E1,Epic,,Browse and Search,Highest,,To Do
+FB-E2,Epic,,Cart and Checkout,Highest,,To Do
+FB-E3,Epic,,Delivery Tracking,High,,To Do
+FB-E4,Epic,,Account and Store Admin,High,,To Do
+FB-1,Story,FB-E1,Browse groceries by category,Must Have,2,To Do
+FB-2A,Story,FB-E1,Search products by keyword,Must Have,3,To Do
+FB-2B,Story,FB-E1,Filter search results to In Stock Only,Should Have,2,To Do
+FB-3,Story,FB-E1,Show pack weight and expiry on item card,Should Have,1,To Do
+FB-4,Story,FB-E2,Add to cart and change quantity,Must Have,3,To Do
+FB-5,Story,FB-E2,Select 1-hour home delivery slot,Must Have,5,To Do
+FB-6,Story,FB-E2,Apply promo code at checkout,Could Have,3,To Do
+FB-7A,Story,FB-E2,Pay via UPI and show order confirmation,Must Have,8,To Do
+FB-7B,Story,FB-E2,Handle UPI payment failure and retry,Must Have,3,To Do
+FB-8,Story,FB-E4,Save home and office addresses,Should Have,3,To Do
+FB-9,Story,FB-E3,View live order stages,Must Have,5,To Do
+FB-10,Story,FB-E3,Push or SMS alert when rider leaves store,Should Have,3,To Do
+FB-11,Story,FB-E3,Cancel order before packing starts,Could Have,5,To Do
+FB-12,Story,FB-E4,Store clerk marks item out of stock,Must Have,3,To Do
