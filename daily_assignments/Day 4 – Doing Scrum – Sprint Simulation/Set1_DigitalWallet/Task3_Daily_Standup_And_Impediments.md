@@ -1,6 +1,6 @@
-# Set 1 - Task 3: Day 3 Daily Stand-Up and Impediment Log
+# Set 1 - Task 3: Day 4 Daily Stand-Up and Impediment Log
 
-## Daily Stand-Up Updates (Day 3)
+## Daily Stand-Up Updates (Day 4)
 
 1. **Arjun (Backend Developer)**
    - **Yesterday:** Finished `DW-101-T1` (wallet ledger schema and credit transaction logic) and pushed PR.
