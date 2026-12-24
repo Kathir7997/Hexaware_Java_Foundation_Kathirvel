@@ -17,34 +17,9 @@ Anomalies in the flat spreadsheet:
 4. `products(product_id PK, sku UQ, product_name, category_id FK, supplier_id FK, is_discontinued)`
 5. `inventory_stock(stock_id PK, product_id FK, warehouse_id FK, quantity, reorder_level)` with `UNIQUE(product_id, warehouse_id)`
 
-## 2. ER Model (MySQL Workbench EER Layout)
+## 2. ER Model (MySQL Workbench 8.4)
 
-*(Tip in MySQL Workbench 8.4: run `schema.sql`, then click `Database -> Reverse Engineer` to view this exact EER diagram visually.)*
-
-```text
-+--------------------+          +-------------------------+          +--------------------+
-|     categories     |          |        products         |          |     suppliers      |
-+--------------------+          +-------------------------+          +--------------------+
-| PK category_id     |1        N| PK product_id           |N        1| PK supplier_id     |
-| UQ category_name   |----+-----| UQ sku                  |-----+----|    supplier_name   |
-+--------------------+    |     |    product_name         |     |    | UQ supplier_phone  |
-                          |     | FK category_id          |     |    +--------------------+
-                          |     | FK supplier_id          |     |
-                          |     |    is_discontinued      |     |
-                          |     +-------------------------+     |
-                          |                  | 1                |
-                          |                  |                  |
-                          |                  | N                |
-                          |     +-------------------------+     |
-+--------------------+    |     |    inventory_stock      |     |
-|     warehouses     |    |     +-------------------------+     |
-+--------------------+    |     | PK stock_id             |     |
-| PK warehouse_id    |1   |    N| FK product_id   (UQ)    |     |
-| UQ warehouse_code  |----+-----| FK warehouse_id (UQ)    |     |
-|    city            |          |    quantity (>= 0)      |     |
-+--------------------+          |    reorder_level (>= 0) |     |
-                                +-------------------------+
-```
+![Retail Inventory ER Model](./er_model.jpg)
 
 ## 3. Four Deliberately Failing Inserts (MySQL Workbench Error Codes)
 
