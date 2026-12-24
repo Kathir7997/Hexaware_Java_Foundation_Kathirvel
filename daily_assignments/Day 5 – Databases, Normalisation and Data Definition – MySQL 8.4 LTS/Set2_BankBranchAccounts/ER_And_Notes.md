@@ -12,35 +12,9 @@ Original flat sheet:
 - **Composite Key Note:** For joint accounts (`account_holders`), `(account_id, customer_id)` forms a composite primary key linking multiple customers to one account.
 - **BCNF Check:** Every determinant (`branch_code`, `emp_code`, `pan_number`, `account_number`) is a candidate key (superkey), so all four tables satisfy both 3NF and BCNF.
 
-## 2. ER Model (MySQL Workbench EER Layout)
+## 2. ER Model (MySQL Workbench 8.4)
 
-*(In MySQL Workbench 8.4: execute `schema.sql`, then run `Database -> Reverse Engineer` on `branch_accounts_db` to generate the live EER diagram.)*
-
-```text
-+-----------------------+          +---------------------------+
-|       branches        |          |   relationship_managers   |
-+-----------------------+          +---------------------------+
-| PK branch_id          |1        N| PK manager_id             |
-| UQ branch_code        |----+-----| UQ emp_code               |
-|    branch_name        |    |     |    manager_name           |
-|    city               |    |     | FK branch_id              |
-+-----------------------+    |     +---------------------------+
-            | 1              |                  | 1
-            |                |                  |
-            | N              |                  | N
-+--------------------------------------------------------------+          +-----------------------+
-|                           accounts                           |          |       customers       |
-+--------------------------------------------------------------+          +-----------------------+
-| PK account_id                                                |N        1| PK customer_id        |
-| UQ account_number                                            |----------|    customer_name      |
-| FK customer_id                                               |          |    address            |
-| FK branch_id                                                 |          | UQ pan_number         |
-| FK manager_id                                                |          +-----------------------+
-|    account_type  (CHECK: SAVINGS, CURRENT, SALARY, FD)       |
-|    balance       (DECIMAL(15,2), CHECK >= 0)                 |
-|    opened_date   (DATE)                                      |
-+--------------------------------------------------------------+
-```
+![Bank Branch Accounts ER Model](./er_model.jpg)
 
 ## 3. Data Types Chosen (`DECIMAL` for Money)
 - **`DECIMAL(15, 2)` for `balance`:** Stores exact decimal digits so currency arithmetic never suffers binary rounding drift like `FLOAT` or `DOUBLE`.
