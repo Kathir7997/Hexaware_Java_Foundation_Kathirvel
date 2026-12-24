@@ -13,44 +13,9 @@ Decomposition steps:
    - `visits(visit_id PK, patient_id FK, doctor_id FK, visit_date, diagnosis, prescription)` — records each consultation.
    - `billing(bill_id PK, visit_id FK UQ, bill_amount, status)` — isolates payment status (`OPEN`, `PAID`, `CANCELLED`).
 
-## 2. ER Model (MySQL Workbench EER Layout)
+## 2. ER Model (MySQL Workbench 8.4)
 
-*(In MySQL Workbench 8.4: execute `schema.sql`, then run `Database -> Reverse Engineer` on `hospital_records_db` to view the live EER model.)*
-
-```text
-+--------------------+          +-------------------------+          +--------------------+
-|    departments     |          |         doctors         |          |      patients      |
-+--------------------+          +-------------------------+          +--------------------+
-| PK department_id   |1        N| PK doctor_id            |          | PK patient_id      |
-| UQ department_name |----------|    doctor_name          |          |    patient_name    |
-|    floor_no        |          | FK department_id        |          |    address         |
-+--------------------+          | UQ license_no           |          | UQ phone           |
-                                +-------------------------+          +--------------------+
-                                             | 1                                | 1
-                                             |                                  |
-                                             | N                                | N
-                                +---------------------------------------------------+
-                                |                      visits                       |
-                                +---------------------------------------------------+
-                                | PK visit_id                                       |
-                                | FK patient_id                                     |
-                                | FK doctor_id                                      |
-                                |    visit_date   (CHECK >= '2020-01-01')           |
-                                |    diagnosis                                      |
-                                |    prescription                                   |
-                                +---------------------------------------------------+
-                                                         | 1
-                                                         |
-                                                         | 1
-                                +---------------------------------------------------+
-                                |                      billing                      |
-                                +---------------------------------------------------+
-                                | PK bill_id                                        |
-                                | FK visit_id     (UQ)                              |
-                                |    bill_amount  (DECIMAL(10,2), CHECK >= 0)       |
-                                |    status       (DEFAULT 'OPEN')                  |
-                                +---------------------------------------------------+
-```
+![Hospital Patient Records ER Model](./er_model.jpg)
 
 ## 3. Database Files on Disk (`CREATE`, `RENAME`, `DROP` & Recreate)
 - `CREATE DATABASE hospital_temp_db;` creates a `hospital_temp_db/` folder inside MySQL's `datadir` and registers the schema in the data dictionary.
