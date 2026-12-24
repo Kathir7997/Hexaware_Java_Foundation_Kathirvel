@@ -1,78 +1,75 @@
-# Set 3 - Hospital Patient Records (3NF Decomposition, ER Diagram, and SQL vs NoSQL)
+# Set 3 - Hospital Patient Records (3NF, ER Model, and SQL vs NoSQL)
 
 ## 1. Normalisation to 3NF
 Original wide sheet:
-`HospitalSheet(patient, address, doctor, department, visit_date, diagnosis, prescription, bill_amount)`
+`(patient, address, doctor, department, visit_date, diagnosis, prescription, bill_amount)`
 
-### Decomposition Steps
-1. **1NF:** Ensure every cell holds one atomic value and assign a surrogate primary key (`visit_id`) per consultation.
-2. **2NF & Entity Separation (`Patient`, `Doctor`, `Department`, `Visit`, `Billing`):**
-   - `patients(patient_id, patient_name, address, phone)`: Separates patient demographics so updating an address updates only one row instead of every past visit.
-   - `departments(department_id, department_name, floor_no)`: Removes repeated department names and floor numbers.
-   - `doctors(doctor_id, doctor_name, department_id, license_no)`: Removes the transitive dependency `visit -> doctor -> department`.
-   - `visits(visit_id, patient_id, doctor_id, visit_date, diagnosis, prescription)`: Captures each medical consultation cleanly.
-   - `billing(bill_id, visit_id, bill_amount, status)`: Isolates financial billing state (`OPEN` / `PAID` / `CANCELLED`) in a 1-to-1 relationship with `visits`.
+Decomposition steps:
+1. **1NF:** Keep one value per cell and add `visit_id` as primary key per visit.
+2. **2NF & Separate Entities:**
+   - `patients(patient_id PK, patient_name, address, phone UQ)` — prevents repeating patient address across visits.
+   - `departments(department_id PK, department_name UQ, floor_no)` — removes duplicate department rows.
+   - `doctors(doctor_id PK, doctor_name, department_id FK, license_no UQ)` — removes transitive dependency `visit -> doctor -> department`.
+   - `visits(visit_id PK, patient_id FK, doctor_id FK, visit_date, diagnosis, prescription)` — records each consultation.
+   - `billing(bill_id PK, visit_id FK UQ, bill_amount, status)` — isolates payment status (`OPEN`, `PAID`, `CANCELLED`).
 
-## 2. ER Diagram
+## 2. ER Model (MySQL Workbench EER Layout)
 
-```mermaid
-erDiagram
-    DEPARTMENTS ||--o{ DOCTORS : has
-    DOCTORS ||--o{ VISITS : attends
-    PATIENTS ||--o{ VISITS : books
-    VISITS ||--|| BILLING : generates
-
-    DEPARTMENTS {
-        int department_id PK
-        varchar department_name UK
-        int floor_no
-    }
-    DOCTORS {
-        int doctor_id PK
-        varchar doctor_name
-        int department_id FK
-        varchar license_no UK
-    }
-    PATIENTS {
-        int patient_id PK
-        varchar patient_name
-        varchar address
-        varchar phone UK
-    }
-    VISITS {
-        int visit_id PK
-        int patient_id FK
-        int doctor_id FK
-        date visit_date
-        varchar diagnosis
-        varchar prescription
-    }
-    BILLING {
-        int bill_id PK
-        int visit_id FK
-        decimal bill_amount
-        varchar status
-    }
-```
-
-## 3. Database Lifecycle Operations (`CREATE`, `RENAME`, `DROP` & Recreate)
-1. `CREATE DATABASE hospital_temp_db;` — Creates a new schema entry in MySQL 8's data dictionary and creates a `hospital_temp_db/` subdirectory under `datadir`.
-2. `CREATE TABLE temp_wards (...) ENGINE=InnoDB;` — Creates `temp_wards.ibd` inside `datadir/hospital_temp_db/`.
-3. `RENAME TABLE temp_wards TO hospital_wards;` — Atomically updates data dictionary metadata and renames the physical file to `hospital_wards.ibd`.
-4. `DROP DATABASE hospital_temp_db;` — Deletes all `.ibd` table files inside `hospital_temp_db/`, removes the directory, and clears schema metadata (cannot be rolled back).
-5. `CREATE DATABASE hospital_temp_db;` — Creates a brand-new empty schema directory with no tables.
-
-## 4. SQL vs NoSQL Comparison for Hospital Records
-
-| Dimension | SQL (MySQL 8.4) | NoSQL (e.g., MongoDB Document Store) |
-| :--- | :--- | :--- |
-| **Structure** | Fixed relational schema (`patients`, `doctors`, `visits`, `billing`) linked by foreign keys. | Flexible JSON-like documents; visit notes, prescriptions, and lab attachments can vary per record. |
-| **Consistency** | Strict **ACID** transactions and `CHECK`/`FOREIGN KEY` constraints prevent orphan bills or invalid dates. | Typically eventual consistency (though modern document DBs support single/multi-doc ACID with extra cost). |
-| **Scalability** | Primarily vertical scaling (`CPU`/`RAM`) plus read replicas; sharding across nodes requires effort. | Designed for horizontal sharding across distributed clusters out of the box. |
-| **Typical Use** | Core hospital billing, appointment slots, patient master records, and compliance audits. | Unstructured clinical notes, wearable telemetry streams, and varied lab report payloads. |
+*(In MySQL Workbench 8.4: execute `schema.sql`, then run `Database -> Reverse Engineer` on `hospital_records_db` to view the live EER model.)*
 
 ```text
-we decomposed the wide hospital sheet into five third normal form tables with checks
-we demonstrated creating renaming and dropping user databases and explained ibd file changes
-finally we compared sql and nosql on structure consistency scalability and hospital use cases
++--------------------+          +-------------------------+          +--------------------+
+|    departments     |          |         doctors         |          |      patients      |
++--------------------+          +-------------------------+          +--------------------+
+| PK department_id   |1        N| PK doctor_id            |          | PK patient_id      |
+| UQ department_name |----------|    doctor_name          |          |    patient_name    |
+|    floor_no        |          | FK department_id        |          |    address         |
++--------------------+          | UQ license_no           |          | UQ phone           |
+                                +-------------------------+          +--------------------+
+                                             | 1                                | 1
+                                             |                                  |
+                                             | N                                | N
+                                +---------------------------------------------------+
+                                |                      visits                       |
+                                +---------------------------------------------------+
+                                | PK visit_id                                       |
+                                | FK patient_id                                     |
+                                | FK doctor_id                                      |
+                                |    visit_date   (CHECK >= '2020-01-01')           |
+                                |    diagnosis                                      |
+                                |    prescription                                   |
+                                +---------------------------------------------------+
+                                                         | 1
+                                                         |
+                                                         | 1
+                                +---------------------------------------------------+
+                                |                      billing                      |
+                                +---------------------------------------------------+
+                                | PK bill_id                                        |
+                                | FK visit_id     (UQ)                              |
+                                |    bill_amount  (DECIMAL(10,2), CHECK >= 0)       |
+                                |    status       (DEFAULT 'OPEN')                  |
+                                +---------------------------------------------------+
+```
+
+## 3. Database Files on Disk (`CREATE`, `RENAME`, `DROP` & Recreate)
+- `CREATE DATABASE hospital_temp_db;` creates a `hospital_temp_db/` folder inside MySQL's `datadir` and registers the schema in the data dictionary.
+- `CREATE TABLE temp_wards (...) ENGINE=InnoDB;` creates `temp_wards.ibd` inside `datadir/hospital_temp_db/`.
+- `RENAME TABLE temp_wards TO hospital_wards;` renames the physical file to `hospital_wards.ibd` and updates dictionary metadata.
+- `DROP DATABASE hospital_temp_db;` deletes every `.ibd` file and removes the `hospital_temp_db/` folder permanently.
+- `CREATE DATABASE hospital_temp_db;` creates a brand-new empty folder with no tables.
+
+## 4. SQL vs NoSQL for Hospital Records
+
+| Feature | SQL (MySQL 8.4) | NoSQL (Document Store) |
+| :--- | :--- | :--- |
+| **Structure** | Fixed relational tables with foreign keys (`patients`, `visits`, `billing`). | Flexible JSON documents where each visit can store extra nested fields. |
+| **Consistency** | Strict ACID transactions and `CHECK`/`FOREIGN KEY` constraints protect billing and visits. | Eventual consistency by default (ACID across multiple documents is heavier). |
+| **Scalability** | Vertical scaling (more CPU/RAM) plus read replicas. | Horizontal sharding across many commodity servers. |
+| **Typical Use** | Core patient master records, doctor schedules, and auditable billing. | Unstructured clinical notes, scanned reports, and sensor/IoT vitals streams. |
+
+```text
+decomposed the hospital visit sheet into five third normal form tables with workbench er model
+explained create rename and drop database steps along with physical ibd tablespace changes
+compared sql and nosql on structure consistency scalability and hospital workloads
 ```

@@ -1,4 +1,5 @@
 USE branch_accounts_db;
+SET SQL_SAFE_UPDATES = 0;
 
 INSERT INTO branches (branch_code, branch_name, city) VALUES
 ('BR-CHN-01', 'Adyar Main', 'Chennai'),
@@ -29,11 +30,11 @@ INSERT INTO accounts (account_number, customer_id, branch_id, manager_id, accoun
 ('ACC-900106', 6, 2, 2, 'CURRENT', 125000.00, '2026-12-10'),
 ('ACC-900107', 1, 1, 1, 'FD', 150000.00, '2026-09-05');
 
-START TRANSACTION;
 INSERT INTO audit_test_table (note) VALUES ('row one'), ('row two');
+START TRANSACTION;
 DELETE FROM audit_test_table;
 ROLLBACK;
-SELECT COUNT(*) AS after_delete_rollback FROM audit_test_table;
+SELECT COUNT(*) AS rows_after_rollback FROM audit_test_table;
 
 DELETE FROM audit_test_table;
 INSERT INTO audit_test_table (note) VALUES ('row three');
@@ -65,23 +66,23 @@ DESCRIBE customers;
 
 /*
 output
-after_delete_rollback: 2
+rows_after_rollback: 2 (deleted rows restored cleanly after rollback)
 After DELETE + INSERT: test_id=3 (AUTO_INCREMENT preserved)
 After TRUNCATE + INSERT: test_id=1 (AUTO_INCREMENT reset to 1)
-DROP TABLE audit_test_table: table removed completely
+DROP TABLE audit_test_table: table and rows removed
 
 Last quarter accounts with balance > 50000:
-  ACC-900104 | Pooja Sharma       | FD      | 500000.00 | 2026-12-02
-  ACC-900102 | Meera Nair         | CURRENT | 240000.00 | 2026-11-04
-  ACC-900106 | Sneha Kulkarni     | CURRENT | 125000.00 | 2026-12-10
-  ACC-900101 | Aarav Krishnan     | SAVINGS |  95000.50 | 2026-10-12
+  ACC-900104 | Pooja Sharma   | FD      | 500000.00 | 2026-12-02
+  ACC-900102 | Meera Nair     | CURRENT | 240000.00 | 2026-11-04
+  ACC-900106 | Sneha Kulkarni | CURRENT | 125000.00 | 2026-12-10
+  ACC-900101 | Aarav Krishnan | SAVINGS |  95000.50 | 2026-10-12
 
-ALTER TABLE results:
-  customers now includes kyc_status VARCHAR(20) DEFAULT 'PENDING'
+ALTER TABLE completed:
+  customers now has kyc_status VARCHAR(20) DEFAULT 'PENDING'
   relationship_managers renamed to branch_managers
-  chk_balance constraint dropped from accounts
+  chk_balance dropped from accounts
 
-we seeded branches managers customers and accounts then tested delete truncate and drop behavior
-we filtered last quarter high balance accounts using and or in between and like operators
+we seeded bank tables and ran delete truncate and drop with safe updates disabled for workbench
+we filtered last quarter high balance accounts using and or in between and like conditions
 finally alter table added kyc status renamed the manager table and dropped the balance check
 */

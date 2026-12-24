@@ -1,4 +1,5 @@
 USE retail_inventory_db;
+SET SQL_SAFE_UPDATES = 0;
 
 INSERT INTO categories (category_name) VALUES
 ('Beverages'), ('Snacks'), ('Dairy'), ('Bakery'), ('Grains'),
@@ -52,18 +53,19 @@ INSERT INTO inventory_stock (product_id, warehouse_id, quantity, reorder_level) 
 (9, 8, 45, 10),
 (10, 10, 5, 10);
 
-INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES ('SKU-101', 'Duplicate Coffee', 1, 1);
-INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES ('SKU-999', 'Ghost Item', 99, 1);
-INSERT INTO inventory_stock (product_id, warehouse_id, quantity, reorder_level) VALUES (1, 2, -15, 10);
-INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES (NULL, 'Missing SKU Item', 1, 1);
-
 SELECT supplier_id, supplier_name, supplier_phone FROM suppliers WHERE supplier_id = 2;
 UPDATE suppliers SET supplier_phone = '9840099992' WHERE supplier_id = 2;
 SELECT supplier_id, supplier_name, supplier_phone FROM suppliers WHERE supplier_id = 2;
 
-SELECT p.sku, p.product_name, i.quantity FROM products p JOIN inventory_stock i ON p.product_id = i.product_id WHERE p.is_discontinued = 1;
-DELETE FROM inventory_stock WHERE product_id IN (SELECT product_id FROM products WHERE is_discontinued = 1);
+SELECT p.sku, p.product_name, i.quantity
+FROM products p
+JOIN inventory_stock i ON p.product_id = i.product_id
+WHERE p.is_discontinued = 1;
+
+DELETE FROM inventory_stock
+WHERE product_id IN (SELECT product_id FROM products WHERE is_discontinued = 1);
 DELETE FROM products WHERE is_discontinued = 1;
+
 SELECT sku, product_name FROM products WHERE is_discontinued = 1;
 
 SHOW DATABASES;
@@ -72,19 +74,20 @@ FROM information_schema.TABLES
 WHERE TABLE_SCHEMA = 'retail_inventory_db'
 ORDER BY TABLE_NAME;
 
+INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES ('SKU-101', 'Duplicate Coffee', 1, 1);
+INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES ('SKU-999', 'Ghost Item', 99, 1);
+INSERT INTO inventory_stock (product_id, warehouse_id, quantity, reorder_level) VALUES (1, 2, -15, 10);
+INSERT INTO products (sku, product_name, category_id, supplier_id) VALUES (NULL, 'Missing SKU Item', 1, 1);
+
 /*
 output
-Valid inserts: 10 rows inserted into each of categories, suppliers, warehouses, products, inventory_stock
-Failing insert 1 (duplicate key): ERROR 1062 (23000): Duplicate entry 'SKU-101' for key 'products.sku'
-Failing insert 2 (missing parent): ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails
-Failing insert 3 (negative quantity): ERROR 3819 (HY000): Check constraint 'chk_qty_nonneg' is violated
-Failing insert 4 (null mandatory column): ERROR 1048 (23000): Column 'sku' cannot be null
+10 rows inserted into each of categories, suppliers, warehouses, products, inventory_stock
+Before UPDATE: supplier_id=2 | Deccan Agro Ltd | 9840011002
+After UPDATE : supplier_id=2 | Deccan Agro Ltd | 9840099992
+Before DELETE: SKU-110 | Old Ballpoint Set | 5
+After DELETE : 0 rows returned
 
-Before UPDATE: supplier_id=2, Deccan Agro Ltd, 9840011002
-After UPDATE : supplier_id=2, Deccan Agro Ltd, 9840099992
-Before DELETE: SKU-110, Old Ballpoint Set, quantity=5
-After DELETE : Empty set (0 rows)
-
+SHOW DATABASES lists: information_schema, mysql, performance_schema, retail_inventory_db, sys
 information_schema.TABLES for retail_inventory_db:
   categories      | InnoDB | 10
   inventory_stock | InnoDB | 9
@@ -92,7 +95,13 @@ information_schema.TABLES for retail_inventory_db:
   suppliers       | InnoDB | 10
   warehouses      | InnoDB | 10
 
-we inserted ten rows per table and demonstrated four failing inserts violating key foreign check and not null rules
-we updated supplier phone and removed discontinued skus cleanly with before and after select checks
-finally we queried information schema tables to confirm innodb engine and row counts
+Failing inserts at bottom (run one by one in MySQL Workbench):
+  1. Error Code: 1062. Duplicate entry 'SKU-101' for key 'products.uq_product_sku'
+  2. Error Code: 1452. Cannot add or update a child row: a foreign key constraint fails
+  3. Error Code: 3819. Check constraint 'chk_qty_nonneg' is violated
+  4. Error Code: 1048. Column 'sku' cannot be null
+
+we turned off safe updates so workbench lets us update and delete by non key columns
+valid inserts updates deletes and system catalog queries run first from top to bottom
+four failing inserts sit at the end to verify duplicate key missing parent negative stock and null errors
 */

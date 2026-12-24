@@ -1,4 +1,5 @@
 USE hospital_records_db;
+SET SQL_SAFE_UPDATES = 0;
 
 INSERT INTO departments (department_name, floor_no) VALUES
 ('Cardiology', 2),
@@ -68,7 +69,7 @@ Doctors by Department (5 rows):
   Orthopedics | Dr. Rajesh Kulkarni | MED-2001
   Pediatrics  | Dr. Divya Sundar    | MED-3001
 
-we inserted departments doctors patients visits and billing records with default open status
-we updated patient address and payment status and deleted a November test visit cleanly
-finally we queried December visits and listed all doctors grouped by their department
+we inserted departments doctors patients visits and billing rows with safe updates turned off
+we updated patient address and payment status and deleted a test visit cleanly
+then we queried December patient visits and doctors grouped by department
 */
